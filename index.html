@@ -1,0 +1,3120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacology Foundations — Autacoids, NSAIDs, Antigout &amp; Bioassay</title>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --accent: #0f6270;
+      --accent-dark: #0a4954;
+      --accent-soft: #e6f3f5;
+      --accent-border: #b6dce2;
+      --bg: #f1f7f6;
+      --surface: #ffffff;
+      --surface-alt: #f8fbfc;
+      --text: #152430;
+      --text-muted: #4b6172;
+      --border: #d7e1e8;
+      --gray-zone: #8f9ba6;
+      --gray-zone-bg: #eef1f4;
+      --green-zone: #1f8a5b;
+      --green-zone-bg: #e7f6ee;
+      --amber-bg: #fff8e6;
+      --amber-border: #f0cf7b;
+      --amber-text: #7a5200;
+      --red-zone: #c93b3b;
+      --red-zone-bg: #fdecec;
+      --shadow-sm: 0 2px 8px rgba(15, 35, 52, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 35, 52, 0.08);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --transition: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 35, 52, 0.04);
+    }
+
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 0.6rem 1.15rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+
+    .nav-tab:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 98, 112, 0.22);
+    }
+
+    .nav-tab:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(15, 98, 112, 0.35);
+      outline-offset: 2px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Cards & Shared Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 1.75rem;
+    }
+
+    h1, h2, h3, h4 {
+      margin-top: 0;
+      color: var(--text);
+      letter-spacing: -0.015em;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      padding: 0.78rem 1.35rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 98, 112, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid var(--accent-border);
+    }
+
+    .btn-secondary:hover {
+      background: #d7ecf0;
+    }
+
+    /* Home Tab */
+    .home-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #e7f4f4 100%);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius);
+      padding: 2.35rem 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+      margin: 0 0 1rem;
+    }
+
+    .instructor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: #ffffff;
+      border: 1px dashed var(--accent-border);
+      border-radius: 10px;
+      padding: 0.45rem 0.9rem;
+      margin-bottom: 1.1rem;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .instructor-label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .instructor-editable {
+      font-weight: 700;
+      color: var(--accent-dark);
+      min-width: 140px;
+      padding: 0.1rem 0.35rem;
+      border-radius: 6px;
+      transition: background var(--transition);
+    }
+
+    .instructor-editable:hover,
+    .instructor-editable:focus {
+      background: var(--accent-soft);
+      outline: none;
+    }
+
+    .hero-welcome {
+      font-size: 1.13rem;
+      color: var(--text-muted);
+      max-width: 82ch;
+      margin: 0;
+    }
+
+    /* Module Overview Cards */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .module-overview-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.3rem;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .module-overview-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .module-code {
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .module-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .module-count {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 0.25rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .module-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* How to Use in Class */
+    .highlight-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.8rem;
+    }
+
+    .highlight-box h2 {
+      font-size: 1.35rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-list {
+      margin: 0;
+      padding-left: 1.35rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 1.07rem;
+      color: var(--text);
+    }
+
+    /* Quick Nav Cards */
+    .nav-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .nav-card {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem 1.75rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-family: inherit;
+    }
+
+    .nav-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-card-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .nav-card-desc {
+      font-size: 1.04rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Load Content Card */
+    .loader-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .loader-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .file-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .status-banner {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.03rem;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .status-banner.success {
+      background: var(--green-zone-bg);
+      border-color: #a9dfc2;
+      color: #155c3c;
+      font-weight: 600;
+    }
+
+    .status-banner.error {
+      background: var(--red-zone-bg);
+      border-color: #efb7b7;
+      color: #8f2222;
+      font-weight: 600;
+    }
+
+    /* Deploy Section */
+    .deploy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .field-group label {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .field-group input,
+    .field-group select {
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      transition: border-color var(--transition);
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .copy-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .copied-feedback {
+      font-weight: 700;
+      color: var(--green-zone);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .copied-feedback.visible {
+      opacity: 1;
+    }
+
+    /* Lecture Companion Tab */
+    .companion-layout {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .topic-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      position: sticky;
+      top: 84px;
+    }
+
+    .sidebar-heading {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 0.25rem 0.45rem 0.75rem;
+    }
+
+    .module-group {
+      margin-bottom: 1rem;
+    }
+
+    .module-group-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      margin-bottom: 0.4rem;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .topic-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .topic-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .topic-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 98, 112, 0.2);
+    }
+
+    .topic-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.15rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+
+    .topic-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    .topic-kicker {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .topic-title-display {
+      font-size: clamp(1.5rem, 2.3vw, 2rem);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    /* 8-Part Projector-Ready Topic Blocks */
+    .topic-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .block-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent-dark);
+      margin: 0;
+    }
+
+    .hook-box {
+      background: linear-gradient(135deg, #e6f3f5 0%, #f3f9fa 100%);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .notes-list {
+      margin: 0;
+      padding-left: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 1.14rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      line-height: 1.48;
+    }
+
+    .data-table th {
+      background: var(--accent);
+      color: #ffffff;
+      text-align: left;
+      padding: 0.78rem 0.95rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .data-table td {
+      padding: 0.75rem 0.95rem;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    .data-table tbody tr:nth-child(even) {
+      background: var(--surface-alt);
+    }
+
+    .mechanism-flow {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .mechanism-flow ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.25rem;
+    }
+
+    .uses-box,
+    .adme-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.07rem;
+      line-height: 1.58;
+    }
+
+    .uses-box ul,
+    .adme-box ul {
+      margin: 0.25rem 0 0;
+      padding-left: 1.3rem;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .adverse-card {
+      background: #fff9f9;
+      border: 1px solid #f0c7c7;
+      border-radius: var(--radius-sm);
+      padding: 1.05rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .adverse-card ul {
+      margin: 0;
+      padding-left: 1.3rem;
+      font-size: 1.06rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .viva-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-left: 5px solid #d4940a;
+      border-radius: 8px;
+      padding: 0.85rem 1.05rem;
+      color: var(--amber-text);
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+
+    .viva-trap strong {
+      font-weight: 800;
+    }
+
+    .activity-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-top: 5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .activity-text {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.58;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .prompt-preview {
+      background: var(--surface-alt);
+      border: 1px dashed var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .topic-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Interactive Simulator Tab */
+    .sim-tabs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.35rem;
+    }
+
+    .sim-tab-btn {
+      appearance: none;
+      border: 1px solid var(--accent-border);
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 0.68rem 1.25rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+
+    .sim-tab-btn:hover {
+      background: var(--accent-soft);
+    }
+
+    .sim-tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(15, 98, 112, 0.2);
+    }
+
+    .sim-subpanel {
+      display: none;
+    }
+
+    .sim-subpanel.active {
+      display: block;
+    }
+
+    .simulator-card {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sim-context {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .drug-selector-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .drug-pill-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      padding: 0.62rem 1.2rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .drug-pill-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drug-pill-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .slider-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.5rem;
+    }
+
+    .slider-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .slider-label-row label {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dose-readout {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-border);
+    }
+
+    input[type="range"].dose-slider {
+      width: 100%;
+      height: 12px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Horizontal Gauge */
+    .gauge-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .gauge-wrapper {
+      position: relative;
+      padding-top: 16px;
+    }
+
+    .gauge-bar {
+      display: flex;
+      height: 36px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 35, 52, 0.14);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .zone-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 0 0.4rem;
+    }
+
+    .zone-no-effect {
+      width: 20%;
+      background: var(--gray-zone);
+    }
+
+    .zone-therapeutic {
+      width: 55%;
+      background: var(--green-zone);
+    }
+
+    .zone-toxic {
+      width: 25%;
+      background: var(--red-zone);
+    }
+
+    .gauge-marker {
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 54px;
+      pointer-events: none;
+      transition: left 0.12s ease-out;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gauge-marker-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #152430;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .gauge-marker-stem {
+      width: 4px;
+      height: 38px;
+      background: #152430;
+      border-radius: 2px;
+    }
+
+    .gauge-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0 0.15rem;
+    }
+
+    .sim-status {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+    }
+
+    .sim-status.zone-low {
+      background: var(--gray-zone-bg);
+      border-color: #cbd3da;
+      color: #3e4a56;
+    }
+
+    .sim-status.zone-good {
+      background: var(--green-zone-bg);
+      border-color: #a4dfc0;
+      color: #145a3a;
+    }
+
+    .sim-status.zone-high {
+      background: var(--red-zone-bg);
+      border-color: #eeb2b2;
+      color: #8f2222;
+    }
+
+    /* 4 Live COX Explorer Bars */
+    .meters-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .meter-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .meter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+      font-size: 1.03rem;
+    }
+
+    .meter-track {
+      height: 16px;
+      background: #e3eaef;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.22s ease;
+    }
+
+    .meter-fill.pg {
+      background: linear-gradient(90deg, #1b8ca0, #0f6270);
+    }
+
+    .meter-fill.pain {
+      background: linear-gradient(90deg, #3ba878, #1f8a5b);
+    }
+
+    .meter-fill.gastric {
+      background: linear-gradient(90deg, #e59a3a, #c9582b);
+    }
+
+    .meter-fill.cv {
+      background: linear-gradient(90deg, #df6464, #b52424);
+    }
+
+    .takeaway-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1.07rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    /* Bioassay Potency Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .calc-group-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .calc-group-card h3 {
+      font-size: 1.05rem;
+      margin: 0;
+      color: var(--accent-dark);
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .result-tile {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 1.05rem 1.15rem;
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .result-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .bracket-diagram {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.2rem 1.35rem;
+    }
+
+    .bracket-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 0.85rem;
+      text-align: center;
+    }
+
+    .bracket-track {
+      position: relative;
+      height: 16px;
+      background: linear-gradient(90deg, #b8dce2 0%, #0f6270 100%);
+      border-radius: 999px;
+      margin: 2.1rem 1.2rem 2.2rem;
+    }
+
+    .bracket-pin {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bracket-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .bracket-dot.low { background: #4b6172; }
+    .bracket-dot.test { background: #1f8a5b; width: 22px; height: 22px; }
+    .bracket-dot.high { background: #0a4954; }
+
+    .bracket-tag-top {
+      position: absolute;
+      bottom: 24px;
+      white-space: nowrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .bracket-tag-bottom {
+      position: absolute;
+      top: 24px;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .formula-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.2rem;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .formula-code {
+      font-family: "Consolas", "Courier New", monospace;
+      background: var(--surface-alt);
+      padding: 0.18rem 0.45rem;
+      border-radius: 5px;
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .sim-disclaimer {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1020px) {
+      .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .companion-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .topic-sidebar {
+        position: static;
+        max-height: none;
+      }
+
+      .topic-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+
+      .topic-btn {
+        width: auto;
+        flex: 1 1 220px;
+      }
+
+      .deploy-grid,
+      .calc-grid,
+      .results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .modules-grid,
+      .nav-cards-grid,
+      .meters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 1.6rem 1.3rem;
+      }
+
+      .topic-main {
+        padding: 1.35rem;
+      }
+
+      .zone-seg {
+        font-size: 0.74rem;
+      }
+    }
+
+    /* Print-Friendly Styles */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .topbar,
+      .topic-sidebar,
+      .topic-pager,
+      .nav-cards-grid,
+      .loader-card,
+      #deploy-section,
+      #copy-topic-prompt-btn,
+      #topic-prompt-copied,
+      .sim-tabs {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .card,
+      .topic-main {
+        box-shadow: none;
+        border: 1px solid #cccccc;
+      }
+
+      .tab-panel.active {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">Rx</span>
+        <span>Pharmacology Foundations</span>
+      </div>
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button type="button" class="nav-tab active" data-tab="home" aria-selected="true">Home</button>
+        <button type="button" class="nav-tab" data-tab="companion" aria-selected="false">Lecture Companion</button>
+        <button type="button" class="nav-tab" data-tab="simulator" aria-selected="false">Interactive Simulator</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: HOME -->
+    <section id="tab-home" class="tab-panel active" aria-label="Home">
+      <div class="home-stack">
+        <div class="hero">
+          <span class="hero-eyebrow">Course Teaching Website</span>
+          <h1>Pharmacology Foundations — Autacoids, NSAIDs, Antigout &amp; Bioassay</h1>
+          <p class="hero-subtitle">Teaching Companion for Autacoids | NSAIDs | Antigout Drugs | Bioassay</p>
+          <div class="instructor-pill">
+            <span class="instructor-label">Instructor:</span>
+            <span class="instructor-editable" contenteditable="true" spellcheck="false" title="Click to customize instructor name">Prof. [Your Name Here]</span>
+          </div>
+          <p class="hero-welcome">
+            This site now brings together 4 complete pharmacology modules with projector-ready topic-by-topic teaching notes, pair classroom activities, and one-click AI study prompts.<br />
+            It also includes 2 live interactive simulators — an NSAID Dose-Response / COX Explorer and a Bioassay Potency Calculator — ready for class right away.
+          </p>
+        </div>
+
+        <!-- 4 Module Overview Cards -->
+        <div class="modules-grid" aria-label="Course Modules">
+          <button type="button" class="module-overview-card" data-module-start="A1">
+            <span class="module-code">Module A</span>
+            <span class="module-name">Autacoids</span>
+            <span class="module-desc">Autacoid classes, Histamine, Serotonin (5-HT), Prostaglandins, Leukotrienes, Bradykinin &amp; Substance P.</span>
+            <span class="module-count">5 Topics (A1–A5)</span>
+          </button>
+
+          <button type="button" class="module-overview-card" data-module-start="B1">
+            <span class="module-code">Module B</span>
+            <span class="module-name">NSAIDs</span>
+            <span class="module-desc">COX classification, Aspirin &amp; salicylate toxicity, Preferential vs Selective COX-2 inhibitors &amp; comparison.</span>
+            <span class="module-count">4 Topics (B1–B4)</span>
+          </button>
+
+          <button type="button" class="module-overview-card" data-module-start="C1">
+            <span class="module-code">Module C</span>
+            <span class="module-name">Antigout Drugs</span>
+            <span class="module-desc">Gout pathogenesis, acute relief (Colchicine, NSAIDs, steroids), chronic urate-lowering therapy &amp; safety.</span>
+            <span class="module-count">4 Topics (C1–C4)</span>
+          </button>
+
+          <button type="button" class="module-overview-card" data-module-start="D1">
+            <span class="module-code">Module D</span>
+            <span class="module-name">Bioassay</span>
+            <span class="module-desc">Principles &amp; assay types, 8 classical preparations, Vasopressin bracketing calculation &amp; revision.</span>
+            <span class="module-count">4 Topics (D1–D4)</span>
+          </button>
+        </div>
+
+        <!-- Two Large Navigation Cards -->
+        <div class="nav-cards-grid">
+          <button type="button" class="nav-card" data-jump-tab="companion">
+            <span class="nav-card-title">
+              <span>Go to Lecture Companion</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+            <span class="nav-card-desc">
+              Present all 17 topics across Modules A–D with hooks, notes, receptor/comparison tables, Viva Traps, pair activities, and AI prompts.
+            </span>
+          </button>
+
+          <button type="button" class="nav-card" data-jump-tab="simulator">
+            <span class="nav-card-title">
+              <span>Try the Interactive Simulator</span>
+              <span aria-hidden="true">&rarr;</span>
+            </span>
+            <span class="nav-card-desc">
+              Explore the NSAID Dose-Response / COX Explorer and the live Bioassay Potency Calculator (pre-filled with Vasopressin).
+            </span>
+          </button>
+        </div>
+
+        <!-- How to Use in Class -->
+        <div class="highlight-box">
+          <h2>How to Use in Class</h2>
+          <ul class="highlight-list">
+            <li>Click any Module card above or open <strong>Lecture Companion</strong> to project clean, structured notes and comparison tables topic by topic (A1–D4).</li>
+            <li>Highlight the amber <strong>Viva Trap</strong> box at the end of each topic to reinforce high-yield exam cautions and drug interactions.</li>
+            <li>Pause for 2–3 minutes on the <strong>Classroom Activity</strong> so student pairs discuss one clinical or experimental question together.</li>
+            <li>Click <strong>Copy Student Prompt</strong> to share an instant AI self-quiz prompt students can paste into their study assistant after lecture.</li>
+            <li>Switch to <strong>Interactive Simulator</strong> anytime to demonstrate COX selectivity vs. dose live or compute bioassay potency by bracketing interpolation.</li>
+          </ul>
+        </div>
+
+        <!-- Load Content File (Optional Override) -->
+        <div class="card loader-card">
+          <div class="loader-header">
+            <div>
+              <h2 class="section-title">Load Content File (Optional Override)</h2>
+              <p class="muted" style="margin: 0;">All 17 topics across Modules A–D are pre-loaded. Optionally select an Excel workbook (sheet: <strong>Lesson Content</strong>) to override the built-in topics.</p>
+            </div>
+            <div class="file-input-wrap">
+              <input type="file" id="excel-file-input" class="file-input-hidden" accept=".xlsx" />
+              <label for="excel-file-input" class="btn btn-primary" role="button" tabindex="0" id="load-file-btn">Load Content File</label>
+              <button type="button" id="restore-builtin-btn" class="btn btn-secondary" style="display: none;">Restore Built-in 17 Topics</button>
+            </div>
+          </div>
+          <div id="load-status" class="status-banner success" role="status" aria-live="polite">
+            Pre-loaded 17 built-in topics across 4 modules (Autacoids, NSAIDs, Antigout Drugs, Bioassay). Ready to teach!
+          </div>
+        </div>
+
+        <!-- Deploy This Page -->
+        <div id="deploy-section" class="card">
+          <h2 class="section-title">Deploy This Page</h2>
+          <p class="muted" style="margin: 0;">
+            Ready to publish on GitHub Pages? Fill in your details below and copy a ready-to-run prompt for your terminal or AI assistant.
+          </p>
+
+          <div class="deploy-grid">
+            <div class="field-group">
+              <label for="gh-username">Your GitHub Username</label>
+              <input type="text" id="gh-username" placeholder="e.g., prof-jane-doe" />
+            </div>
+            <div class="field-group">
+              <label for="gh-repo">Your Repository Name</label>
+              <input type="text" id="gh-repo" placeholder="e.g., pharmacology-companion" />
+            </div>
+            <div class="field-group">
+              <label for="gh-folder">Your Project Folder Path</label>
+              <input type="text" id="gh-folder" placeholder="e.g., C:\Users\Name\Documents\teaching-site" />
+            </div>
+          </div>
+
+          <div class="copy-row">
+            <button type="button" id="copy-deploy-btn" class="btn btn-secondary">Copy Deployment Prompt</button>
+            <span id="deploy-copied" class="copied-feedback" aria-live="polite">Copied!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LECTURE COMPANION -->
+    <section id="tab-companion" class="tab-panel" aria-label="Lecture Companion">
+      <div id="companion-content" class="companion-layout">
+        <aside class="topic-sidebar" aria-label="Topics">
+          <div class="sidebar-heading">Curriculum (<span id="topic-count">17</span> Topics)</div>
+          <div id="topic-sidebar-groups"></div>
+        </aside>
+
+        <article class="topic-main" aria-live="polite" id="topic-card-container"></article>
+      </div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE SIMULATOR -->
+    <section id="tab-simulator" class="tab-panel" aria-label="Interactive Simulator">
+      <div class="sim-tabs" role="tablist" aria-label="Simulator Modules">
+        <button type="button" class="sim-tab-btn active" data-sim-tab="cox" role="tab" aria-selected="true">NSAID Dose-Response / COX Explorer</button>
+        <button type="button" class="sim-tab-btn" data-sim-tab="bioassay" role="tab" aria-selected="false">Bioassay Potency Calculator</button>
+      </div>
+
+      <!-- SIMULATOR TAB 1: NSAID Dose-Response / COX Explorer -->
+      <div id="sim-panel-cox" class="sim-subpanel active" role="tabpanel">
+        <div class="card simulator-card">
+          <div>
+            <h1 class="section-title" style="font-size: 1.85rem;">NSAID Dose-Response / COX Explorer</h1>
+            <p class="sim-context">
+              Explore how relative dose level and COX-1 vs. COX-2 selectivity change prostaglandin inhibition, pain relief, gastric risk, and cardiovascular risk across Aspirin, Ibuprofen, and Celecoxib.
+            </p>
+          </div>
+
+          <div class="drug-selector-row" role="group" aria-label="Select NSAID">
+            <span style="font-weight: 700; color: var(--text-muted);">Select Drug:</span>
+            <button type="button" class="drug-pill-btn active" data-drug="aspirin">Aspirin (Non-selective, Irreversible)</button>
+            <button type="button" class="drug-pill-btn" data-drug="ibuprofen">Ibuprofen (Non-selective)</button>
+            <button type="button" class="drug-pill-btn" data-drug="celecoxib">Celecoxib (Selective COX-2)</button>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-label-row">
+              <label for="cox-dose-slider">Relative Dose Level</label>
+              <span id="cox-dose-value" class="dose-readout">50% (Therapeutic Range)</span>
+            </div>
+            <input type="range" id="cox-dose-slider" class="dose-slider" min="0" max="100" value="50" />
+          </div>
+
+          <div class="gauge-section">
+            <div class="gauge-wrapper">
+              <div class="gauge-bar" aria-hidden="true">
+                <div class="zone-seg zone-no-effect">Low / Sub-therapeutic</div>
+                <div class="zone-seg zone-therapeutic">Therapeutic Window</div>
+                <div class="zone-seg zone-toxic">Excess / Toxicity Risk</div>
+              </div>
+              <div id="cox-gauge-marker" class="gauge-marker" aria-hidden="true">
+                <div class="gauge-marker-dot"></div>
+                <div class="gauge-marker-stem"></div>
+              </div>
+            </div>
+            <div class="gauge-legend">
+              <span>0% (Minimal)</span>
+              <span>20% (Low Dose)</span>
+              <span>75% (High Dose)</span>
+              <span>100% (Excess)</span>
+            </div>
+          </div>
+
+          <div id="cox-status" class="sim-status zone-good" role="status" aria-live="polite"></div>
+
+          <div class="meters-grid">
+            <div class="meter-card">
+              <div class="meter-header">
+                <span>Prostaglandin Inhibition &uarr;</span>
+                <span id="cox-pg-pct">0%</span>
+              </div>
+              <div class="meter-track">
+                <div id="cox-pg-bar" class="meter-fill pg"></div>
+              </div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-header">
+                <span>Pain Relief &uarr;</span>
+                <span id="cox-pain-pct">0%</span>
+              </div>
+              <div class="meter-track">
+                <div id="cox-pain-bar" class="meter-fill pain"></div>
+              </div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-header">
+                <span>Gastric Risk</span>
+                <span id="cox-gastric-pct">0%</span>
+              </div>
+              <div class="meter-track">
+                <div id="cox-gastric-bar" class="meter-fill gastric"></div>
+              </div>
+            </div>
+
+            <div class="meter-card">
+              <div class="meter-header">
+                <span>CV Risk</span>
+                <span id="cox-cv-pct">0%</span>
+              </div>
+              <div class="meter-track">
+                <div id="cox-cv-bar" class="meter-fill cv"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="cox-takeaway" class="takeaway-box"></div>
+
+          <p class="sim-disclaimer">
+            Classroom teaching model illustrating relative COX-1 vs. COX-2 pharmacology from Module B (not clinical dosing data).
+          </p>
+        </div>
+      </div>
+
+      <!-- SIMULATOR TAB 2: Bioassay Potency Calculator -->
+      <div id="sim-panel-bioassay" class="sim-subpanel" role="tabpanel">
+        <div class="card simulator-card">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+            <div>
+              <h1 class="section-title" style="font-size: 1.85rem;">Bioassay Potency Calculator (Bracketing Method)</h1>
+              <p class="sim-context">
+                Pre-filled with the Vasopressin rat arterial blood-pressure bracketing example. Adjust any input to auto-calculate the standard-equivalent dose (D<sub>x</sub>), Potency Ratio, and Test Potency.
+              </p>
+            </div>
+            <button type="button" id="reset-bioassay-btn" class="btn btn-secondary">Reset Vasopressin Example</button>
+          </div>
+
+          <div class="field-group" style="max-width: 320px;">
+            <label for="bio-std-potency">Standard Potency (units/mL)</label>
+            <input type="number" step="any" id="bio-std-potency" value="100" />
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-group-card">
+              <h3>Standard — Low</h3>
+              <div class="field-group">
+                <label for="bio-dl">Standard Low Dose D<sub>L</sub> (mL)</label>
+                <input type="number" step="any" id="bio-dl" value="0.10" />
+              </div>
+              <div class="field-group">
+                <label for="bio-rl">Standard Low Response R<sub>L</sub> (mmHg)</label>
+                <input type="number" step="any" id="bio-rl" value="15" />
+              </div>
+            </div>
+
+            <div class="calc-group-card" style="border-color: var(--accent-border); background: #f3fafa;">
+              <h3>Test Preparation</h3>
+              <div class="field-group">
+                <label for="bio-dt">Test Dose (mL)</label>
+                <input type="number" step="any" id="bio-dt" value="0.10" />
+              </div>
+              <div class="field-group">
+                <label for="bio-rx">Test Response R<sub>x</sub> (mmHg)</label>
+                <input type="number" step="any" id="bio-rx" value="20" />
+              </div>
+            </div>
+
+            <div class="calc-group-card">
+              <h3>Standard — High</h3>
+              <div class="field-group">
+                <label for="bio-dh">Standard High Dose D<sub>H</sub> (mL)</label>
+                <input type="number" step="any" id="bio-dh" value="0.20" />
+              </div>
+              <div class="field-group">
+                <label for="bio-rh">Standard High Response R<sub>H</sub> (mmHg)</label>
+                <input type="number" step="any" id="bio-rh" value="25" />
+              </div>
+            </div>
+          </div>
+
+          <div id="bio-validation" class="status-banner success" role="status" aria-live="polite"></div>
+
+          <div class="results-grid">
+            <div class="result-tile">
+              <div class="result-label">Standard-Equivalent Dose (D<sub>x</sub>)</div>
+              <div class="result-value" id="bio-dx-out">0.15 mL</div>
+            </div>
+            <div class="result-tile">
+              <div class="result-label">Potency Ratio</div>
+              <div class="result-value" id="bio-ratio-out">1.50</div>
+            </div>
+            <div class="result-tile">
+              <div class="result-label">Test Potency</div>
+              <div class="result-value" id="bio-potency-out">150 units/mL</div>
+            </div>
+          </div>
+
+          <!-- Bracketing Diagram -->
+          <div class="bracket-diagram">
+            <div class="bracket-title">Bracketing Diagram: Low Standard &lt; Test &lt; High Standard</div>
+            <div class="bracket-track">
+              <div class="bracket-pin" id="pin-low" style="left: 0%;">
+                <span class="bracket-tag-top" id="pin-low-top">Low Std: 15 mmHg</span>
+                <span class="bracket-dot low"></span>
+                <span class="bracket-tag-bottom" id="pin-low-bot">D<sub>L</sub> = 0.10 mL</span>
+              </div>
+              <div class="bracket-pin" id="pin-test" style="left: 50%;">
+                <span class="bracket-tag-top" id="pin-test-top">Test: 20 mmHg</span>
+                <span class="bracket-dot test"></span>
+                <span class="bracket-tag-bottom" id="pin-test-bot">D<sub>x</sub> = 0.15 mL</span>
+              </div>
+              <div class="bracket-pin" id="pin-high" style="left: 100%;">
+                <span class="bracket-tag-top" id="pin-high-top">High Std: 25 mmHg</span>
+                <span class="bracket-dot high"></span>
+                <span class="bracket-tag-bottom" id="pin-high-bot">D<sub>H</sub> = 0.20 mL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formula Used -->
+          <div class="formula-box">
+            <strong>Formulas Used (Linear Interpolation Bracketing):</strong><br />
+            1) <span class="formula-code">Dx = DL + [(Rx &minus; RL) / (RH &minus; RL)] &times; (DH &minus; DL)</span><br />
+            2) <span class="formula-code">Potency Ratio = Dx / Test Dose</span><br />
+            3) <span class="formula-code">Test Potency = Potency Ratio &times; Standard Potency</span>
+            <div id="bio-worked-steps" style="margin-top: 0.65rem; color: var(--text-muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // =========================================================================
+      // BUILT-IN CURRICULUM DATA (Extracted strictly from the 2 attached files)
+      // =========================================================================
+      const BUILTIN_TOPICS = [
+        // ---------------- MODULE A — AUTACOIDS ----------------
+        {
+          id: "A1",
+          moduleCode: "MODULE A — AUTACOIDS",
+          title: "A1. Introduction to Autacoids + Classification",
+          hook: "Autacoids are the body's local chemical messengers — synthesized on site, acting nearby, and rapidly inactivated.",
+          notes: [
+            "Autacoids are endogenous biologically active substances synthesized and released locally in tissues.",
+            "They act near their site of formation, produce short-lived physiological or pathological effects, and are rapidly inactivated.",
+            "The word autacoid comes from Greek: autos = self and akos = remedy ('self-healing' or 'local remedy').",
+            "They regulate inflammation, allergy, pain, smooth muscle contraction, gastric secretion, blood pressure, platelet aggregation, and neurotransmission.",
+            "Classification divides autacoids into four groups: Biogenic amines, Lipid-derived autacoids (Eicosanoids), Peptide autacoids, and Other autacoids."
+          ],
+          table: {
+            headers: ["Autacoid Group", "Key Members"],
+            rows: [
+              ["1. Biogenic Amines", "Histamine, Serotonin (5-Hydroxytryptamine, 5-HT)"],
+              ["2. Lipid-Derived Autacoids (Eicosanoids)", "Prostaglandins (PGs), Prostacyclin (PGI2), Thromboxanes (TXA2), Leukotrienes (LTs), Lipoxins"],
+              ["3. Peptide Autacoids", "Bradykinin, Kallidin, Angiotensin, Endothelins, Substance P"],
+              ["4. Other Autacoids", "Nitric oxide (NO), Platelet-activating factor (PAF), Adenosine"]
+            ]
+          },
+          uses: [
+            "Autacoids themselves are rarely given systemically; clinical therapy relies mainly on receptor antagonists, synthesis inhibitors, or stable analogues."
+          ],
+          adme: null,
+          adverse: [
+            "Excessive local release drives allergic reactions, asthma bronchoconstriction, pain, edema, and shock."
+          ],
+          vivaTrap: "Unlike circulating hormones, autacoids act locally near their site of synthesis and are rapidly inactivated rather than acting as long-distance systemic messengers.",
+          activity: "In pairs, pick two physiological processes (e.g., allergy and blood-vessel tone) and match each to one biogenic amine, one eicosanoid, and one peptide autacoid from the classification table.",
+          promptSeed: "autacoids definition, Greek origin, local action, and the 4 main classification groups (biogenic amines, eicosanoids, peptides, and others)"
+        },
+        {
+          id: "A2",
+          moduleCode: "MODULE A — AUTACOIDS",
+          title: "A2. Histamine",
+          hook: "Stored in mast cells and gastric ECL cells, histamine drives both allergic itching/bronchospasm (H1) and stomach acid secretion (H2).",
+          notes: [
+            "Biogenic amine formed from L-histidine by histidine decarboxylase; stored in vesicles of mast cells and basophils.",
+            "Mast cells sit at sites of potential tissue injury (nose, mouth, blood vessels, skin, lungs, liver, placenta); non-mast cell histamine occurs in brain (neurotransmitter) and gastric fundus ECL cells (acid secretion).",
+            "Triple Response (intradermal H1 effect): (a) flush/reddening (capillary dilation), (b) wheal (fluid exudation), (c) flare (arteriolar dilation via axon reflex).",
+            "Allergic Response Flowchart: 1st exposure (Allergen -> APC -> Th2 -> IL-4/IL-13 -> B cell -> IgE -> mast-cell sensitization) -> 2nd exposure (IgE cross-linking -> mast-cell degranulation -> histamine + LTs + PGs + cytokines -> urticaria, itching, angioedema, or anaphylaxis).",
+            "Modern H1 antihistamines act as inverse agonists stabilizing the inactive H1 receptor; 1st-generation agents (diphenhydramine, chlorpheniramine, antazoline, promethazine, hydroxyzine, dimenhydrinate, cyclizine, meclizine, cyproheptadine; plus cinnarizine for vertigo) cross the BBB easily.",
+            "2nd-generation H1 antihistamines (cetirizine, levocetirizine, loratadine, desloratadine, fexofenadine, acrivastine, azelastine) have much less CNS penetration and cause less sedation.",
+            "H2 antagonists (cimetidine, famotidine, nizatidine) block parietal-cell H2 receptors -> ↓ adenylate cyclase -> ↓ cAMP -> ↓ gastric acid secretion."
+          ],
+          table: {
+            headers: ["Receptor", "G-Protein / Pathway", "Main Actions & Distribution"],
+            rows: [
+              ["H1", "Gq -> ↑ PLC -> ↑ IP3/DAG -> ↑ Ca2+; PKC activation", "Vasodilation (via endothelial NO/EDRF), ↑ vascular permeability -> edema, bronchoconstriction, gut/uterine contraction, itching/pain, triple response"],
+              ["H2", "Gs -> ↑ adenylate cyclase -> ↑ cAMP", "↑ gastric acid secretion (H+K+ATPase pump), higher doses: pepsin & intrinsic factor of Castle; direct smooth muscle vasodilation; +chronotropic/+inotropic cardiac effects"],
+              ["H3", "Gi -> ↓ Ca2+ influx, K+ channel activation, ↓ cAMP", "Presynaptic autoreceptor inhibiting histamine (brain sedation), ACh (myenteric plexus), and NA release"],
+              ["H4", "Gi -> ↓ cAMP", "Immune-cell chemotaxis and inflammation (eosinophils, neutrophils, CD4 T cells, intestines, brain)"]
+            ]
+          },
+          uses: [
+            "Histamine itself: very limited clinical use (historically specialized diagnostic testing only).",
+            "H1 antagonists: allergic disorders (urticaria, allergic conjunctivitis, pruritus), common cold symptoms, motion sickness (cyclizine, diphenhydramine, promethazine), vertigo/Meniere's disease (cinnarizine, cyclizine, promethazine, diphenhydramine), nausea/vomiting, preanaesthetics & parkinsonism (promethazine/anticholinergic), anaphylactic shock adjunct.",
+            "H2 antagonists: peptic ulcer disease, GERD, dyspepsia, Zollinger-Ellison syndrome, prevention of stress-related gastric acid complications."
+          ],
+          adme: [
+            "Histamine: rapidly metabolized by Histamine-N-methyltransferase (HNMT) and Diamine oxidase (DAO); metabolites excreted in urine -> short duration, not used orally.",
+            "H1 antagonists — Absorption: well absorbed orally; peak plasma concentration within a few hours.",
+            "H1 antagonists — Distribution: widely distributed; 1st-gen readily crosses BBB (sedation), 2nd-gen has much less CNS penetration.",
+            "H1 antagonists — Metabolism & Excretion: hepatic metabolism (often CYP450; some active metabolites); eliminated mainly in urine (some biliary/fecal). 1st-gen often shorter half-life; 2nd-gen longer duration."
+          ],
+          adverse: [
+            "1st-gen H1 antagonists: sedation, drowsiness, impaired concentration/psychomotor performance, dry mouth, blurred vision, constipation, urinary retention, tachycardia (CNS + antimuscarinic).",
+            "2nd-gen H1 antagonists: generally less sedating; headache, mild drowsiness (some agents), GI discomfort.",
+            "H2 antagonists: headache, dizziness, GI disturbances, confusion (elderly/seriously ill). Cimetidine specifically: gynecomastia, sexual dysfunction, CYP450 inhibition -> drug interactions."
+          ],
+          vivaTrap: "In anaphylaxis, H1 antihistamines are strictly adjunctive treatment — NEVER a substitute for epinephrine (adrenaline). Also remember Cimetidine inhibits hepatic CYP450 enzymes and causes gynecomastia.",
+          activity: "With a partner, explain why a bus driver with seasonal allergic rhinitis should receive a 2nd-generation H1 antihistamine instead of diphenhydramine, and trace the 3 components of the Triple Response.",
+          promptSeed: "histamine synthesis, H1/H2/H3/H4 receptors, the triple response, and 1st-generation vs 2nd-generation H1 antihistamines and H2 blockers"
+        },
+        {
+          id: "A3",
+          moduleCode: "MODULE A — AUTACOIDS",
+          title: "A3. Serotonin (5-HT)",
+          hook: "Synthesized from tryptophan, serotonin regulates gut motility, platelets, mood, migraine, and chemotherapy-induced vomiting.",
+          notes: [
+            "Serotonin (5-hydroxytryptamine, 5-HT) is a biogenic amine synthesized from tryptophan; found mostly in the GI tract, platelets, CNS, and cardiovascular smooth muscle regulation.",
+            "Pathophysiology: 5-HT2A promotes platelet aggregation; acts as CNS neurotransmitter (mood, sleep, melatonin precursor, pain, vomiting); involved in migraine, Raynaud's syndrome, variant angina (with TXA2), and carcinoid syndrome (bowel hypermotility, bronchoconstriction).",
+            "5-HT1 agonists: Buspirone (5-HT1A partial agonist — antianxiety without dependence); Triptans (Sumatriptan, Naratriptan, Rizatriptan, Zolmitriptan — 5-HT1B/1D agonists for migraine); Lasmiditan (5-HT1F agonist); Ergot alkaloids (ergotamine, dihydroergotamine in migraine; ergometrine in postpartum haemorrhage).",
+            "5-HT2 antagonists: Ketanserin & ritanserin (selective 5-HT2A + alpha-1/H1/dopaminergic block — antihypertensive, carcinoid, migraines, peripheral vascular disease), Cyproheptadine (H1 & 5-HT antagonist — cold urticaria, serotonin syndrome/PGDS, carcinoid, appetite stimulant), Methysergide (migraine prophylaxis, PGDS, carcinoid diarrhea), Mirtazapine, Mesulergine.",
+            "5-HT3 antagonists (Ondansetron, Granisetron, Palonosetron, Dolasetron, Tropisetron): block ligand-gated ion channels on vagal afferents and vomiting center/CTZ.",
+            "5-HT4 agonists: Cisapride, Renzapride, Tegaserod act as prokinetics in GERD."
+          ],
+          table: {
+            headers: ["Receptor", "G-Protein / Ion Channel", "Important Effects & Distribution"],
+            rows: [
+              ["5-HT1", "Gi -> ↓ cAMP", "Autoreceptor & CNS effects; ↓ 5-HT release (5-HT1A: Raphe nuclei, hippocampus; 5-HT1B: substantia nigra, globus pallidus, basal ganglia); weak +chronotropic/+inotropic on heart"],
+              ["5-HT2", "Gq -> ↑ IP3/DAG", "Visceral/bronchial smooth muscle contraction, platelet aggregation, vascular effects, brain neuronal activation (5-HT2A: platelets, SM, cerebral cortex; 5-HT2C: choroid, hippocampus, substantia nigra)"],
+              ["5-HT3", "Ligand-gated Na+/K+ channel", "Nausea & vomiting, sensory pain/itch transmission, gut peristalsis, coronary bradycardia/hypotension via vagal endings (Area postrema, sensory & enteric nerves)"],
+              ["5-HT4", "Gs -> ↑ cAMP", "↑ GI motility and secretion (CNS, myenteric neurons, smooth muscle)"]
+            ]
+          },
+          uses: [
+            "5-HT1B/1D agonists (Triptans) & ergot alkaloids: acute migraine; Buspirone (5-HT1A): anxiety, phobia, panic fits.",
+            "5-HT3 antagonists (ondansetron, granisetron, palonosetron, dolasetron): chemotherapy-, radiation-, and postoperative nausea and vomiting.",
+            "5-HT4 agonists: selected GI motility disorders / GERD.",
+            "SSRIs: depression, anxiety, and psychiatric disorders; Lorcaserin (5-HT2C agonist): obesity."
+          ],
+          adme: [
+            "Serotonin itself: rapidly metabolized by monoamine oxidase (MAO) -> 5-hydroxyindoleacetaldehyde -> 5-hydroxyindoleacetic acid (5-HIAA) excreted in urine; not used orally.",
+            "Buspirone: rapid oral absorption, extensive first-pass CYP3A4 metabolism -> active metabolite (1-PP), urinary & some fecal excretion, t1/2 ~2–3 hours.",
+            "Sumatriptan: low oral bioavailability (first-pass; also nasal/SC), metabolized mainly by MAO-A, urinary excretion, t1/2 ~2–3 hours.",
+            "Zolmitriptan: well absorbed orally, hepatic metabolism to active metabolite, renal excretion, t1/2 ~2–3 hours.",
+            "Lasmiditan: rapid oral absorption, crosses BBB, hepatic & non-hepatic (non-CYP) metabolism, urinary excretion, t1/2 ~5–6 hours."
+          ],
+          adverse: [
+            "Buspirone: nausea, dizziness, restlessness.",
+            "5-HT2 antagonists: Methysergide (insomnia, GI irritation, nervousness, restlessness); Cyproheptadine (weight gain, dry mouth, drowsiness, confusion, sedation).",
+            "5-HT3 antagonists: headache, constipation, dizziness, and QT prolongation (especially ondansetron/dolasetron).",
+            "5-HT4 agonists: Cisapride was withdrawn due to deaths from cardiac arrhythmias."
+          ],
+          vivaTrap: "5-HT3 is the ONLY ligand-gated ion channel among the serotonin receptors (others are GPCRs). Also remember QT prolongation with ondansetron/dolasetron and withdrawal of cisapride for fatal cardiac arrhythmias.",
+          activity: "In pairs, compare why Sumatriptan treats migraine while Ondansetron prevents chemotherapy-induced vomiting — name each drug's receptor subtype and signaling mechanism.",
+          promptSeed: "serotonin (5-HT) receptor subtypes 5-HT1 through 5-HT4, triptans, buspirone, 5-HT2/5-HT3 antagonists, 5-HT4 agonists, and 5-HIAA metabolism"
+        },
+        {
+          id: "A4",
+          moduleCode: "MODULE A — AUTACOIDS",
+          title: "A4. Prostaglandins & Eicosanoids",
+          hook: "From cell-membrane arachidonic acid, COX makes prostaglandins and thromboxane while 5-LOX makes leukotrienes — balancing vessels, platelets, stomach, and uterus.",
+          notes: [
+            "Eicosanoids are locally acting lipid mediators derived mainly from arachidonic acid (AA) released from membrane phospholipids by Phospholipase A2 (PLA2); they have very short half-lives.",
+            "COX pathway (COX-1 / COX-2): Arachidonic acid -> PGG2 -> PGH2 -> PGE2, PGI2 (prostacyclin), PGD2, PGF2α, TXA2.",
+            "5-LOX pathway (5-lipoxygenase): Arachidonic acid -> 5-HPETE -> LTA4 -> LTB4 and LTC4 -> LTD4 -> LTE4.",
+            "COX-1 is constitutively expressed: important for gastric protection, renal function, and platelet TXA2 production.",
+            "COX-2 is inducible mainly during inflammation (also constitutive in some tissues).",
+            "PGI2 (vascular endothelium, prostacyclin synthetase) causes powerful vasodilation and inhibits platelet aggregation, opposing TXA2 (platelets, TX synthetase), which causes platelet aggregation, vasoconstriction, and bronchoconstriction.",
+            "PGE2 acts via EP1 (contraction), EP2 (relaxation/vasodilation), and EP3 (pregnant uterus contraction, inhibits gastric acid, stimulates gastric mucus) plus thermoregulation; in kidneys PGE2 & PGI2 cause renal vasodilation and inhibit tubular reabsorption."
+          ],
+          table: {
+            headers: ["Drug", "Analogue / Type", "Important Therapeutic Uses"],
+            rows: [
+              ["Misoprostol", "PGE1", "NSAID-induced ulcer prevention; obstetric indications"],
+              ["Alprostadil", "PGE1", "Maintain patency of foetal ductus arteriosus in neonates with congenital heart disease; erectile dysfunction"],
+              ["Dinoprostone", "PGE2", "Cervical ripening (intravaginal); induction of labour; substitute to oxytocics in renal impairment"],
+              ["Carboprost", "PGF2α", "Postpartum haemorrhage (IM alternative to ergometrine); pregnancy termination"],
+              ["Epoprostenol / Iloprost / Treprostinil", "PGI2", "Pulmonary arterial hypertension"],
+              ["Latanoprost / Travoprost", "PGF2α analogue", "Wide-angle glaucoma (enhances uveoscleral outflow)"],
+              ["Bimatoprost", "Prostamide / PG-related analogue", "Glaucoma; eyelash growth"]
+            ]
+          },
+          uses: [
+            "PGE1 analogues: ulcer prevention (Misoprostol) and keeping ductus arteriosus open / ED (Alprostadil).",
+            "PGE2 & PGF2α analogues: cervical ripening, labour induction, postpartum haemorrhage, pregnancy termination, and glaucoma.",
+            "PGI2 analogues: pulmonary arterial hypertension."
+          ],
+          adme: null,
+          adverse: [
+            "PGF2α induces ocular inflammation, bronchoconstriction, vasoconstriction, and uterine contraction/labour pain.",
+            "PGD2 mediates bronchoconstriction, vasodilation, and allergic/inflammatory responses."
+          ],
+          vivaTrap: "Remember the physiological Yin-Yang: Endothelial PGI2 vasodilates and inhibits platelet aggregation, whereas Platelet TXA2 vasoconstricts and aggregates platelets. Also Alprostadil (PGE1) keeps the ductus arteriosus OPEN, whereas NSAIDs/Aspirin close it.",
+          activity: "With a partner, trace arachidonic acid down the COX and 5-LOX branches and explain how selective COX-2 inhibition could shift the PGI2/TXA2 balance.",
+          promptSeed: "arachidonic acid COX vs 5-LOX pathways, COX-1 vs COX-2, PGI2 vs TXA2 balance, and clinical prostaglandin analogues"
+        },
+        {
+          id: "A5",
+          moduleCode: "MODULE A — AUTACOIDS",
+          title: "A5. Leukotrienes, Bradykinin & Substance P",
+          hook: "Three non-histamine inflammatory mediators explain asthma bronchospasm (LTs), ACE-inhibitor cough/angioedema (bradykinin), and delayed vomiting/pain (Substance P).",
+          notes: [
+            "Leukotrienes (5-LOX pathway): LTB4 is a potent neutrophil chemotactic/activating factor; Cysteinyl leukotrienes (LTC4, LTD4, LTE4) cause powerful bronchoconstriction, airway mucus secretion, vascular permeability, and airway edema in asthma.",
+            "Leukotriene modifiers: Montelukast & Zafirlukast block cysteinyl-leukotriene receptors; Zileuton inhibits 5-lipoxygenase.",
+            "Bradykinin synthesis: Liver produces HMWK; plasma prekallikrein -> kallikrein, which cleaves HMWK -> bradykinin. Rapidly degraded by kininases, especially ACE (kininase II) and neutral endopeptidase.",
+            "Bradykinin receptors: B2 (constitutive on endothelial/SM/sensory neurons — releases NO, PGI2, PGE2, and EDHF via Gq -> PLC -> IP3 -> Ca2+ -> K+ efflux -> smooth-muscle hyperpolarization & vasodilation; also edema, pain, bronchoconstriction). B1 (inducible in inflammation, activated by des-Arg9-bradykinin — chronic pain, leukocyte recruitment).",
+            "ACE inhibitors decrease bradykinin breakdown -> ↑ bradykinin acting on B2 receptors -> dry persistent cough and angioedema (rarely severe laryngeal edema).",
+            "Bradykinin-targeted therapy: Icatibant (B2 receptor antagonist), C1-esterase inhibitor concentrates, and Ecallantide (kallikrein inhibitor) for hereditary angioedema.",
+            "Substance P: neuropeptide (tachykinin, TAC1 gene -> preprotachykinin A), stored in sensory neuron vesicles and released by Ca2+-dependent exocytosis; acts on NK1 receptors (Gq -> PLC -> IP3/DAG -> ↑ Ca2+) to mediate pain transmission, neurogenic inflammation, and brainstem vomiting."
+          ],
+          table: {
+            headers: ["Mediator", "Key Receptor / Enzyme", "Pathological Role", "Targeted Drugs"],
+            rows: [
+              ["LTB4", "5-LOX pathway", "Neutrophil chemotaxis & activation", "Zileuton (5-LOX inhibitor)"],
+              ["LTC4, LTD4, LTE4 (Cysteinyl LTs)", "Cysteinyl-LT receptors", "Bronchoconstriction, mucus, airway edema (asthma)", "Montelukast, Zafirlukast (CysLT blockers); Zileuton"],
+              ["Bradykinin", "B2 (constitutive) & B1 (inducible); degraded by ACE (kininase II)", "Vasodilation (NO/PGI2/EDHF), pain, edema, ACE-inhibitor cough & angioedema", "Icatibant (B2 antagonist), Ecallantide (kallikrein inhibitor), C1-esterase inhibitor"],
+              ["Substance P", "NK1 receptor (Gq -> PLC -> IP3/DAG -> ↑ Ca2+)", "Pain transmission, neurogenic inflammation, brainstem vomiting", "Aprepitant, Fosaprepitant, Netupitant, Rolapitant (NK1 antagonists)"]
+            ]
+          },
+          uses: [
+            "Montelukast, Zafirlukast, Zileuton: asthma and allergic airway inflammation.",
+            "Icatibant (B2 antagonist), C1-esterase inhibitor concentrates, Ecallantide: acute hereditary angioedema.",
+            "Aprepitant, Fosaprepitant, Netupitant, Rolapitant (NK1 antagonists): prevention of chemotherapy-induced nausea and vomiting (CINV, usually with other antiemetics) and PONV."
+          ],
+          adme: null,
+          adverse: [
+            "Excessive bradykinin (especially with ACE inhibitors): dry persistent cough, angioedema of lips/tongue/face/airway, hypotension, flushing, edema, rarely severe laryngeal edema -> airway obstruction.",
+            "Bradykinin itself is not administered clinically due to marked hypotension and inflammation."
+          ],
+          vivaTrap: "ACE is identical to kininase II — blocking ACE stops bradykinin breakdown, causing dry cough and angioedema. Treat acute hereditary angioedema by blocking B2 receptors with Icatibant (NOT with antihistamines).",
+          activity: "In pairs, connect one patient symptom to its exact mediator and drug: (1) asthma wheezing triggered by leukotrienes, (2) dry cough on an ACE inhibitor, and (3) chemotherapy-induced vomiting.",
+          promptSeed: "LTB4 vs cysteinyl leukotrienes, montelukast/zafirlukast/zileuton, bradykinin B1/B2 receptors and ACE-inhibitor cough, Icatibant, and Substance P NK1 antagonists (aprepitant/fosaprepitant)"
+        },
+
+        // ---------------- MODULE B — NSAIDs ----------------
+        {
+          id: "B1",
+          moduleCode: "MODULE B — NSAIDs",
+          title: "B1. NSAID Classification",
+          hook: "NSAIDs relieve pain, inflammation, and fever by inhibiting COX — and their clinical differences depend on how selectively they target COX-1 vs COX-2.",
+          notes: [
+            "NSAIDs stands for nonsteroidal anti-inflammatory drugs, commonly used to reduce pain (headaches, muscle aches, toothache, menstrual cramps), inflammation/swelling, and fever.",
+            "They are classified according to chemical structure and COX selectivity into three main categories:",
+            "1. Non-selective COX inhibitors inhibit both COX-1 and COX-2 (six chemical subgroups).",
+            "2. Preferential COX-2 inhibitors have greater activity against COX-2 than COX-1.",
+            "3. Selective COX-2 inhibitors (Coxibs) predominantly inhibit COX-2 while largely sparing COX-1."
+          ],
+          table: {
+            headers: ["Class / Subgroup", "Drugs (Exact List from Notes)"],
+            rows: [
+              ["1. Non-selective COX inhibitors — Salicylates", "Aspirin, diflunisal"],
+              ["1. Non-selective — Propionic acid derivatives", "Ibuprofen, naproxen, ketoprofen"],
+              ["1. Non-selective — Acetic acid derivatives", "Diclofenac, indomethacin, ketorolac, aceclofenac"],
+              ["1. Non-selective — Oxicams", "Piroxicam, meloxicam"],
+              ["1. Non-selective — Fenamates", "Mefenamic acid"],
+              ["1. Non-selective — Pyrazolones", "Phenylbutazone, metamizole"],
+              ["2. Preferential COX-2 inhibitors", "Meloxicam, Etodolac, Nimesulide (plus Nabumetone)"],
+              ["3. Selective COX-2 inhibitors (Coxibs)", "Celecoxib, Etoricoxib, Parecoxib (injectable prodrug of valdecoxib); Valdecoxib (withdrawn/restricted); Rofecoxib (withdrawn for CV risk)"]
+            ]
+          },
+          uses: [
+            "Analgesic (headache, toothache, musculoskeletal pain, menstrual cramps), anti-inflammatory (swelling, arthritis), and antipyretic (fever)."
+          ],
+          adme: null,
+          adverse: [
+            "Class risks depend on COX-1 vs COX-2 balance: GI irritation/ulceration (COX-1 loss) vs cardiovascular thrombotic risk (COX-2 selectivity)."
+          ],
+          vivaTrap: "Notice Meloxicam appears under Oxicams chemically AND functions clinically as a Preferential COX-2 inhibitor; Parecoxib is an injectable prodrug of valdecoxib, and Rofecoxib was withdrawn for CV risk.",
+          activity: "In pairs, sort these 6 drugs into Non-selective, Preferential COX-2, or Selective Coxibs: Naproxen, Nimesulide, Parecoxib, Ketorolac, Etodolac, Celecoxib.",
+          promptSeed: "NSAID classification into non-selective COX inhibitors (all 6 chemical groups), preferential COX-2 inhibitors, and selective COX-2 inhibitors (coxibs)"
+        },
+        {
+          id: "B2",
+          moduleCode: "MODULE B — NSAIDs",
+          title: "B2. Aspirin",
+          hook: "Aspirin is unique among NSAIDs because it irreversibly inhibits COX — giving low-dose antiplatelet protection alongside analgesic, antipyretic, and anti-inflammatory effects.",
+          notes: [
+            "Aspirin (acetylsalicylic acid) belongs to the salicylate group.",
+            "Mechanism: Aspirin -> irreversible COX inhibition -> ↓ prostaglandins + ↓ TXA2.",
+            "Analgesic: relieves mild-to-moderate pain (headache, toothache, musculoskeletal pain).",
+            "Antipyretic: reduces fever by decreasing prostaglandin synthesis in the hypothalamus.",
+            "Anti-inflammatory: reduces inflammation, swelling, and pain, particularly at higher doses.",
+            "Antiplatelet: at low doses, irreversibly inhibits platelet COX-1 -> ↓ TXA2 -> inhibits platelet aggregation (reduces heart attack and ischemic stroke risk).",
+            "GIT effect: inhibits gastroprotective COX-1, irritating the gastric mucosa."
+          ],
+          table: {
+            headers: ["Action / Toxicity Category", "Key Clinical Features"],
+            rows: [
+              ["Low-dose Antiplatelet", "Irreversible platelet COX-1 inhibition -> ↓ TXA2 -> prevents platelet aggregation"],
+              ["Analgesic & Antipyretic", "↓ Prostaglandins peripherally and in the hypothalamus"],
+              ["Anti-inflammatory", "Higher doses reduce inflammation and swelling"],
+              ["Salicylate Toxicity — Early & Classic", "Nausea, vomiting, abdominal pain; characteristic tinnitus (ringing in ears), hearing impairment, dizziness"],
+              ["Salicylate Toxicity — Acid-Base & Severe", "Hyperventilation -> respiratory alkalosis followed by metabolic acidosis; confusion, agitation, seizures, coma, hyperthermia, dehydration, pulmonary edema, renal failure, death"]
+            ]
+          },
+          uses: [
+            "Analgesic, anti-inflammatory, antiplatelet agent (heart attack & ischemic stroke risk reduction), treatment of gout, and closing of ductus arteriosus.",
+            "COX-2 inhibition noted for reduced risk of colonic and rectal cancer and slowing cataract formation."
+          ],
+          adme: null,
+          adverse: [
+            "Gastric irritation, peptic ulcer, and GI bleeding; increased bleeding tendency.",
+            "Hypersensitivity / bronchospasm in susceptible individuals; renal impairment with prolonged use.",
+            "Reye syndrome risk in children and adolescents with certain viral infections.",
+            "Overdose/chronic excess: salicylate toxicity (tinnitus, hyperventilation, respiratory alkalosis -> metabolic acidosis)."
+          ],
+          vivaTrap: "Two classic exam traps: (1) Aspirin causes Reye syndrome in children/adolescents with viral infections; (2) Salicylate toxicity causes MIXED acid-base disturbance — respiratory alkalosis followed by metabolic acidosis, classically heralded by tinnitus.",
+          activity: "With a partner, explain why low-dose aspirin inhibits platelets without needing high anti-inflammatory doses, and list the hallmark signs of salicylate toxicity.",
+          promptSeed: "aspirin irreversible COX inhibition, analgesic/antipyretic/anti-inflammatory/antiplatelet actions, Reye syndrome, and salicylate toxicity (tinnitus, respiratory alkalosis to metabolic acidosis)"
+        },
+        {
+          id: "B3",
+          moduleCode: "MODULE B — NSAIDs",
+          title: "B3. Preferential COX-2 vs Selective Coxibs",
+          hook: "Sparing COX-1 cuts stomach ulcers, but shifting too far toward COX-2 inhibition introduces cardiovascular thrombotic risk.",
+          notes: [
+            "Preferential COX-2 inhibitors (Meloxicam, Etodolac, Nimesulide, Nabumetone) inhibit COX-2 more strongly than COX-1, preserving gastric protection better than strongly non-selective NSAIDs.",
+            "Selective COX-2 inhibitors / Coxibs (Celecoxib, Etoricoxib, Parecoxib) inhibit COX-2 much more selectively, largely sparing COX-1 gastric protection and platelet function.",
+            "Advantages of both groups: good analgesic, anti-inflammatory, and antipyretic actions with less gastric ulceration/irritation than non-selective NSAIDs.",
+            "Antiplatelet effect: weak/not clinically significant for preferential COX-2 agents, and absent ('no aspirin-like antiplatelet activity') for selective Coxibs because platelet COX-1 is spared."
+          ],
+          table: {
+            headers: ["Feature", "Preferential COX-2 (Meloxicam, Etodolac, Nimesulide, Nabumetone)", "Selective Coxibs (Celecoxib, Etoricoxib, Parecoxib)"],
+            rows: [
+              ["COX Selectivity", "COX-2 > COX-1", "Highly selective for COX-2; spares COX-1"],
+              ["Antiplatelet Activity", "Weak / not clinically significant", "Minimal / no aspirin-like antiplatelet effect"],
+              ["Gastric Irritation", "Relatively less than non-selective NSAIDs", "Less gastric ulceration (can still occur)"],
+              ["Cardiovascular & Organ Risks", "Possible CV risk with prolonged/high-dose use; Nimesulide: notable hepatotoxicity; renal impairment, Na+/water retention, ↑ BP", "Increased MI and thrombotic events (prolonged/high-dose); fluid retention, edema, hypertension, renal impairment (Rofecoxib withdrawn)"]
+            ]
+          },
+          uses: [
+            "Pain, inflammatory conditions, arthritis (distribute well into synovial fluid and inflamed tissues), and fever, especially when reducing GI irritation is desired."
+          ],
+          adme: [
+            "Preferential COX-2: well absorbed orally (food may alter rate); highly albumin-bound, enters synovial fluid; hepatic metabolism (CYP450 / conjugation); excreted mainly in urine (some bile/feces).",
+            "Selective Coxibs — Absorption: Celecoxib oral bioavailability increased by high-fat meal; Etoricoxib rapid oral absorption (food slightly delays); Parecoxib given parenterally -> rapidly converted to valdecoxib.",
+            "Selective Coxibs — Distribution: highly albumin-bound, enters synovial fluid, crosses placenta, small amounts in breast milk.",
+            "Selective Coxibs — Metabolism & Half-life: hepatic metabolism — Celecoxib mainly CYP2C9 (t1/2 ~11 h); Etoricoxib mainly CYP3A4 (t1/2 ~22 h); excreted in urine and feces as less active metabolites."
+          ],
+          adverse: [
+            "Preferential COX-2: dyspepsia, gastritis, GI bleeding, renal impairment, Na+/water retention, ↑ BP, hypersensitivity, possible CV risk; Nimesulide carries notable hepatotoxicity.",
+            "Selective Coxibs: increased risk of myocardial infarction and thrombotic events (prolonged use/high doses), fluid retention, edema, hypertension, renal impairment, hypersensitivity, milder GI effects."
+          ],
+          vivaTrap: "Coxibs do NOT substitute for low-dose aspirin for cardioprotection (they spare platelet COX-1) and actually increase MI/thrombotic risk. Also remember Nimesulide's notable hepatotoxicity and Celecoxib (CYP2C9) vs Etoricoxib (CYP3A4).",
+          activity: "In pairs, decide when a patient with arthritis and a history of peptic ulcer might benefit from Celecoxib — and which cardiovascular or renal history would make you avoid it.",
+          promptSeed: "preferential COX-2 inhibitors (meloxicam, etodolac, nimesulide, nabumetone) vs selective coxibs (celecoxib, etoricoxib, parecoxib), ADME, CV risk, and nimesulide hepatotoxicity"
+        },
+        {
+          id: "B4",
+          moduleCode: "MODULE B — NSAIDs",
+          title: "B4. NSAID Comparison",
+          hook: "One side-by-side matrix captures the core trade-off across all NSAID classes: COX-1 gastric/platelet effects vs COX-2 cardiovascular safety.",
+          notes: [
+            "Non-selective reversible NSAIDs block both COX-1 and COX-2, giving strong anti-inflammatory analgesia at the cost of higher gastric ulcer/bleeding risk.",
+            "Aspirin uniquely causes irreversible COX-1 blockade in platelets, making it the standard antiplatelet agent at low doses.",
+            "Preferential COX-2 inhibitors reduce gastric irritation relative to non-selective agents while retaining weak/insignificant antiplatelet activity.",
+            "Selective Coxibs minimize gastric ulceration and spare platelets, but carry increased risk of MI and thrombotic events with prolonged or high-dose therapy."
+          ],
+          table: {
+            headers: ["Drug / Class", "COX Selectivity", "Antiplatelet Effect", "Gastric Risk", "Key Adverse Effect"],
+            rows: [
+              ["Aspirin (Salicylate)", "Non-selective, irreversible (COX-1 & COX-2)", "Strong, irreversible (low-dose ↓ platelet TXA2)", "High (gastric irritation, ulcer, GI bleeding)", "GI bleeding, Reye syndrome (children/viral), bronchospasm, salicylate toxicity (tinnitus, acid-base shift)"],
+              ["Non-selective NSAIDs (Ibuprofen, Naproxen, Diclofenac, Indomethacin, Piroxicam, etc.)", "Non-selective (COX-1 & COX-2)", "Reversible / variable (not used like low-dose aspirin)", "High (loss of COX-1 gastroprotection)", "Gastric irritation, peptic ulcer/GI bleeding, renal impairment, fluid retention"],
+              ["Preferential COX-2 (Meloxicam, Etodolac, Nimesulide, Nabumetone)", "COX-2 > COX-1", "Weak / not clinically significant", "Lower than strongly non-selective NSAIDs", "Dyspepsia, renal/BP effects, possible CV risk; Nimesulide hepatotoxicity"],
+              ["Selective COX-2 / Coxibs (Celecoxib, Etoricoxib, Parecoxib)", "Predominantly COX-2 (spares COX-1)", "Minimal / none", "Lowest among NSAIDs (can still occur)", "Cardiovascular thrombotic events / MI, fluid retention, hypertension, renal impairment"]
+            ]
+          },
+          uses: [
+            "Choose based on patient risk: low-dose Aspirin for antiplatelet prevention; non-selective or preferential COX-2 for short-term pain/inflammation; selective COX-2 when GI risk is high and CV risk is low."
+          ],
+          adme: null,
+          adverse: [
+            "All NSAID classes share renal impairment, sodium/water retention, hypertension, and hypersensitivity risks."
+          ],
+          vivaTrap: "Never combine a selective COX-2 inhibitor expecting antiplatelet protection, and remember ALL NSAIDs (including Coxibs) can impair renal function and raise blood pressure.",
+          activity: "With a partner, match 3 clinical profiles using the table: (1) post-MI prevention, (2) osteoarthritis with high GI bleed risk, and (3) acute musculoskeletal pain without GI/renal disease.",
+          promptSeed: "comparison of aspirin, non-selective NSAIDs, preferential COX-2 inhibitors, and selective coxibs across COX selectivity, antiplatelet effect, gastric risk, and adverse effects"
+        },
+
+        // ---------------- MODULE C — ANTIGOUT DRUGS ----------------
+        {
+          id: "C1",
+          moduleCode: "MODULE C — ANTIGOUT DRUGS",
+          title: "C1. Gout Pathogenesis + Classification",
+          hook: "Acute gout therapy calms the explosive urate-crystal immune flare; chronic therapy lowers serum uric acid to prevent future attacks.",
+          notes: [
+            "Gout is an aggressive immune inflammatory reaction triggered by physical urate crystals in joints.",
+            "5-step pathogenesis cascade: (1) Crystal precipitation (the trigger) -> (2) Immune system recognition (the alarm) -> (3) Inflammasome explosion (the amplification) -> (4) Neutrophil attack (the flare-up) -> (5) Nerve stimulation (the pain).",
+            "Antigout drugs fall into two strategic groups: A. Drugs for acute gout attacks vs B. Drugs for chronic gout / urate-lowering therapy.",
+            "Acute drugs relieve immediate inflammation and pain; chronic drugs lower serum uric acid long-term and are NOT primarily used for immediate flare relief."
+          ],
+          table: {
+            headers: ["Category", "Subgroup", "Drugs"],
+            rows: [
+              ["A. Acute Gout", "NSAIDs", "Indomethacin, naproxen, diclofenac"],
+              ["A. Acute Gout", "Microtubule inhibitor", "Colchicine"],
+              ["A. Acute Gout", "Corticosteroids", "Prednisolone, methylprednisolone"],
+              ["B. Chronic Gout (Urate-Lowering)", "Xanthine oxidase inhibitors", "Allopurinol, Febuxostat"],
+              ["B. Chronic Gout (Urate-Lowering)", "Uricosuric drugs", "Probenecid, Sulfinpyrazone, Benzbromarone"],
+              ["B. Chronic Gout (Urate-Lowering)", "Uricase preparations", "Pegloticase, Rasburicase"],
+              ["B. Chronic Gout (Urate-Lowering)", "Increase uric acid excretion", "Lesinurad (availability varies by country)"]
+            ]
+          },
+          uses: [
+            "Treat acute gouty arthritis flares (Group A) and lower serum urate long-term to prevent recurrent attacks, tophi, and uric acid complications (Group B)."
+          ],
+          adme: null,
+          adverse: [
+            "Initiating urate-lowering therapy (e.g., probenecid, pegloticase) can precipitate acute gout flares if not managed carefully."
+          ],
+          vivaTrap: "Do NOT confuse acute flare drugs with urate-lowering drugs: starting Probenecid alone during an acute gout attack is avoided, and Colchicine/NSAIDs do NOT lower serum uric acid.",
+          activity: "In pairs, map each step of the 5-stage gout pathogenesis cascade to where Colchicine, NSAIDs, and Allopurinol intervene.",
+          promptSeed: "gout pathogenesis (urate crystal -> inflammasome -> neutrophil flare) and classification into acute gout drugs vs chronic urate-lowering drugs"
+        },
+        {
+          id: "C2",
+          moduleCode: "MODULE C — ANTIGOUT DRUGS",
+          title: "C2. Acute Gout",
+          hook: "Stopping an acute gout attack means blocking neutrophil crystal attack and inflammatory prostaglandins — not lowering uric acid on the spot.",
+          notes: [
+            "Colchicine inhibits microtubule polymerization, preventing migration and activation of neutrophils at the site of urate crystal deposition.",
+            "In gout, granulocytes migrate, phagocytose urate crystals, and release glycoprotein -> increased lactic acid production -> reduced local pH -> further uric acid crystal precipitation; Colchicine interrupts this cycle.",
+            "Crucial rule: Colchicine reduces inflammation, and does NOT lower uric acid levels.",
+            "NSAIDs (Indomethacin, naproxen, diclofenac) inhibit COX -> ↓ prostaglandins -> ↓ inflammation and pain during acute gout attacks.",
+            "Corticosteroids (Prednisolone, methylprednisolone) suppress inflammatory mediators and immune-cell activity for powerful anti-inflammatory relief."
+          ],
+          table: {
+            headers: ["Acute Drug", "Mechanism", "Key Adverse Effects", "Contraindications / Precautions"],
+            rows: [
+              ["Colchicine", "Inhibits microtubule polymerization -> ↓ neutrophil migration & activation (does NOT lower uric acid)", "Nausea, vomiting, diarrhea, abdominal pain; bone-marrow suppression & neuromuscular toxicity (severe)", "Severe renal/hepatic impairment, blood disorders; avoid strong CYP3A4/P-gp inhibitors"],
+              ["NSAIDs (Indomethacin, naproxen, diclofenac)", "Inhibit COX -> ↓ prostaglandins -> ↓ inflammation & pain", "Gastric irritation, ulcer/GI bleeding, renal impairment, fluid retention", "Active peptic ulcer/GI bleeding, severe renal impairment, NSAID hypersensitivity, significant CV disease"],
+              ["Corticosteroids (Prednisolone, methylprednisolone)", "Suppress inflammatory mediators & immune-cell activity", "Hyperglycemia, hypertension, infection risk, osteoporosis (prolonged use)", "Monitor glucose, BP, and infection risk"]
+            ]
+          },
+          uses: [
+            "Immediate treatment of acute gout attacks (NSAIDs, Colchicine, or Corticosteroids)."
+          ],
+          adme: null,
+          adverse: [
+            "Colchicine: GI toxicity (nausea, vomiting, diarrhea, abdominal pain); severe toxicity causes bone-marrow suppression and neuromuscular toxicity.",
+            "NSAIDs: GI ulcer/bleeding, renal impairment, fluid retention.",
+            "Corticosteroids: hyperglycemia, hypertension, infection risk, osteoporosis with prolonged use."
+          ],
+          vivaTrap: "Colchicine does NOT lower serum uric acid levels — it only stops microtubule-dependent neutrophil migration/activation. Also avoid combining Colchicine with strong CYP3A4 or P-gp inhibitors.",
+          activity: "With a partner, explain why an acute gout patient with an active bleeding peptic ulcer should NOT receive Indomethacin, and pick an alternative from C2.",
+          promptSeed: "acute gout treatment with colchicine (microtubule inhibition), NSAIDs, and corticosteroids, including toxicities and precautions"
+        },
+        {
+          id: "C3",
+          moduleCode: "MODULE C — ANTIGOUT DRUGS",
+          title: "C3. Chronic Gout",
+          hook: "Long-term urate-lowering therapy works by three distinct strategies: block synthesis (Allopurinol/Febuxostat), boost excretion (Probenecid), or convert urate to soluble allantoin (Pegloticase).",
+          notes: [
+            "Allopurinol is converted to oxypurinol, which inhibits xanthine oxidase (Hypoxanthine -> Xanthine -> Uric acid), reducing uric acid formation.",
+            "Febuxostat selectively inhibits xanthine oxidase to decrease uric acid production (useful when allopurinol is unsuitable or not tolerated).",
+            "Probenecid (uricosuric) inhibits renal tubular urate reabsorption via urate transporters -> ↑ urinary uric acid excretion -> ↓ serum uric acid.",
+            "Pegloticase is a recombinant uricase enzyme that converts insoluble uric acid -> soluble allantoin, rapidly lowering serum uric acid.",
+            "Other chronic agents listed: Sulfinpyrazone & Benzbromarone (uricosuric), Rasburicase (uricase), and Lesinurad (increases uric acid excretion)."
+          ],
+          table: {
+            headers: ["Drug", "Mechanism", "Key Clinical Uses"],
+            rows: [
+              ["Allopurinol", "Converted to oxypurinol -> inhibits xanthine oxidase -> ↓ uric acid", "Chronic/recurrent/tophaceous gout, uric acid nephrolithiasis, hyperuricemia in tumor lysis syndrome / chemotherapy"],
+              ["Febuxostat", "Selective xanthine oxidase inhibitor -> ↓ uric acid", "Chronic gout, especially when allopurinol is unsuitable or not tolerated"],
+              ["Probenecid", "Inhibits renal tubular urate reabsorption -> ↑ urinary urate excretion", "Chronic gout from underexcretion of uric acid; also increases concentrations of certain antibiotics (↓ renal tubular secretion)"],
+              ["Pegloticase", "Recombinant uricase converts uric acid -> water-soluble allantoin", "Severe chronic, refractory, or tophaceous gout when conventional therapy fails or is not tolerated"]
+            ]
+          },
+          uses: [
+            "Long-term prevention of recurrent gout attacks, tophi, and uric acid stones; Allopurinol also prevents/treats hyperuricemia in tumor lysis syndrome and chemotherapy."
+          ],
+          adme: [
+            "Allopurinol: well absorbed orally (little food effect); converted to active oxypurinol (longer duration); mainly renal excretion (reduce dose in renal impairment).",
+            "Probenecid: well absorbed orally; highly plasma-protein bound; hepatic metabolism; eliminated mainly through kidneys where uricosuric action occurs.",
+            "Pegloticase: given by IV infusion (protein enzyme not orally absorbed); circulates in bloodstream; degraded by proteolytic pathways (anti-drug antibodies can reduce effectiveness)."
+          ],
+          adverse: [
+            "Allopurinol: skin rash, nausea/diarrhea, hepatotoxicity, allopurinol hypersensitivity syndrome, Stevens-Johnson syndrome (SJS)/TEN.",
+            "Febuxostat: liver enzyme elevation, nausea, rash, cardiovascular events.",
+            "Probenecid: GI irritation, headache, rash, uric acid kidney stones (requires adequate hydration), acute gout flare on initiation.",
+            "Pegloticase: infusion reactions, anaphylaxis, gout flares on initiation, anti-drug antibodies, hemolysis & methemoglobinemia in G6PD deficiency."
+          ],
+          vivaTrap: "Allopurinol and Febuxostat markedly increase toxicity of Azathioprine and 6-Mercaptopurine. Pegloticase is CONTRAINDICATED in G6PD deficiency due to hemolysis and methemoglobinemia.",
+          activity: "In pairs, explain why a patient starting Probenecid must drink plenty of water (hydration) and why Pegloticase must be given IV rather than as a tablet.",
+          promptSeed: "chronic gout urate-lowering drugs: allopurinol (oxypurinol), febuxostat, probenecid, and pegloticase (uric acid to allantoin), including ADME and adverse effects"
+        },
+        {
+          id: "C4",
+          moduleCode: "MODULE C — ANTIGOUT DRUGS",
+          title: "C4. Antigout Comparison + Safety",
+          hook: "Safe gout prescribing hinges on matching acute vs chronic therapy and catching four classic hazards: azathioprine toxicity, CV risk, kidney stones, and G6PD hemolysis.",
+          notes: [
+            "Acute attacks require anti-inflammatory control (Colchicine, NSAIDs, Corticosteroids), whereas chronic prevention lowers serum urate (Allopurinol, Febuxostat, Probenecid, Pegloticase).",
+            "Always adjust Allopurinol dose in renal impairment and reduce Azathioprine/6-MP doses (or avoid Febuxostat with them).",
+            "Ensure adequate hydration with Probenecid and avoid starting it alone during an acute gout attack.",
+            "Screen for G6PD deficiency before Pegloticase to prevent severe hemolysis and methemoglobinemia."
+          ],
+          table: {
+            headers: ["Drug", "Mechanism", "Use", "Key Adverse Effect", "Contraindication / Precaution"],
+            rows: [
+              ["Colchicine", "Inhibits microtubule polymerization (no effect on uric acid)", "Acute gout", "Nausea, vomiting, diarrhea, abdominal pain; bone-marrow suppression & neuromuscular toxicity", "Severe renal/hepatic impairment, blood disorders; avoid strong CYP3A4/P-gp inhibitors"],
+              ["NSAIDs (Indomethacin, naproxen, diclofenac)", "Inhibit COX -> ↓ prostaglandins", "Acute gout", "Gastric irritation, ulcer/GI bleeding, renal impairment, fluid retention", "Active peptic ulcer/GI bleed, severe renal impairment, NSAID hypersensitivity, significant CV disease"],
+              ["Corticosteroids (Prednisolone, methylprednisolone)", "Suppress inflammatory mediators & immune cells", "Acute gout", "Hyperglycemia, hypertension, infection risk, osteoporosis (prolonged)", "Caution in diabetes, hypertension, infections"],
+              ["Allopurinol", "Converted to oxypurinol -> inhibits xanthine oxidase", "Chronic gout, tophi, uric acid stones, tumor lysis syndrome", "Rash, GI upset, hepatotoxicity, allopurinol hypersensitivity syndrome, SJS/TEN", "Previous serious hypersensitivity; renal dose adjustment; major interaction with Azathioprine & 6-mercaptopurine"],
+              ["Febuxostat", "Selective xanthine oxidase inhibitor", "Chronic gout (when allopurinol unsuitable/not tolerated)", "Liver enzyme elevation, nausea, rash, cardiovascular events", "Use with caution in significant cardiovascular disease; avoid with Azathioprine or 6-mercaptopurine"],
+              ["Probenecid", "Inhibits renal tubular urate reabsorption (uricosuric)", "Chronic gout (underexcretion), adequate renal function", "GI upset, rash, uric acid kidney stones, acute flare when starting", "Uric acid kidney stones, significant renal impairment; do not start as sole treatment in acute attack; maintain hydration"],
+              ["Pegloticase", "Recombinant uricase: uric acid -> soluble allantoin", "Severe, chronic, refractory / tophaceous gout", "Infusion reactions, anaphylaxis, gout flares, anti-drug antibodies", "Contraindicated in G6PD deficiency (risk of hemolysis & methemoglobinemia)"]
+            ]
+          },
+          uses: [
+            "Comprehensive bedside reference for selecting acute vs chronic antigout therapy safely."
+          ],
+          adme: null,
+          adverse: [
+            "See the Drug Safety Matrix above for the specific life-threatening reactions (SJS/TEN, bone-marrow suppression, GI bleed, CV events, anaphylaxis, G6PD hemolysis)."
+          ],
+          vivaTrap: "Memorize the 4 high-yield safety flags: (1) Allopurinol + Azathioprine/6-MP toxicity, (2) Febuxostat CV caution, (3) Probenecid uric acid kidney stones, (4) Pegloticase G6PD deficiency hemolysis.",
+          activity: "With a partner, test each other on 3 rapid scenarios: (a) patient taking azathioprine, (b) patient with prior uric acid kidney stones, (c) patient with G6PD deficiency.",
+          promptSeed: "antigout drug safety comparison table covering colchicine, NSAIDs, steroids, allopurinol-azathioprine interaction, febuxostat CV risk, probenecid kidney stones, and pegloticase G6PD contraindication"
+        },
+
+        // ---------------- MODULE D — BIOASSAY ----------------
+        {
+          id: "D1",
+          moduleCode: "MODULE D — BIOASSAY",
+          title: "D1. Principles & Types",
+          hook: "When chemical testing cannot measure biological activity, bioassay compares an unknown sample's living response against a known standard to find potency.",
+          notes: [
+            "Definition: Bioassay is the quantitative determination of potency or concentration of a biologically active substance by measuring its effect on a living organism, tissue, cell, or enzyme preparation and comparing it with a standard preparation.",
+            "Core workflow: Unknown sample -> biological response -> compare with standard (under identical experimental conditions) -> calculate potency.",
+            "Requirements of a good bioassay: specific response, reproducible response, measurable dose-response relationship, minimum interference, suitable standard preparation, appropriate controls, and adequate sensitivity.",
+            "Graded response bioassay: magnitude of response varies continuously with dose (intestinal/uterine smooth muscle contraction, fall in BP, heart rate change).",
+            "Quantal bioassay: all-or-none response (convulsions/no convulsions, death/survival, loss of righting reflex, protection); expressed as % of animals responding; uses ED50 (dose producing the response in 50% of the test population).",
+            "Five types of graded bioassay: Matching, Bracketing, Interpolation, Three-point, and Four-point assays."
+          ],
+          table: {
+            headers: ["Graded Bioassay Type", "How It Works"],
+            rows: [
+              ["1. Matching assay", "Adjust dose of test preparation until its response matches the response of a given standard dose; calculate potency from equivalent doses."],
+              ["2. Bracketing assay", "Test response lies between two standard responses (Standard low dose -> Test -> Standard high dose); potency estimated between them."],
+              ["3. Interpolation assay", "Construct standard dose-response curve from several standard doses; locate test response on the curve to read corresponding standard dose."],
+              ["4. Three-point assay", "Uses 2 doses of standard + 1 dose of test; compares test response with the two standard responses."],
+              ["5. Four-point assay", "Uses 2 doses of standard + 2 doses of test; more reliable than 3-point and accounts for differences in dose-response relationships."]
+            ]
+          },
+          uses: [
+            "Potency determination of hormones/drugs, standardization of biologicals (insulin, oxytocin), activity testing when chemical estimation is difficult/impossible, pharmaceutical quality control, contaminant detection, bioequivalence, toxicity/activity research."
+          ],
+          adme: null,
+          adverse: [
+            "Invalid assay results occur if experimental conditions, controls, temperature, ionic composition, or tissue recovery are not kept identical between standard and test."
+          ],
+          vivaTrap: "Graded assays measure continuous magnitude (e.g., mm contraction or mmHg BP), whereas Quantal assays measure all-or-none percentages (e.g., ED50 in 50% of animals). Four-point (2 standard + 2 test) is more reliable than three-point.",
+          activity: "In pairs, contrast Matching vs Bracketing vs Interpolation assays in 1 sentence each, and explain why ED50 belongs to Quantal rather than Graded bioassays.",
+          promptSeed: "bioassay definition, requirements of a good bioassay, graded vs quantal bioassay, ED50, and matching, bracketing, interpolation, 3-point, and 4-point assays"
+        },
+        {
+          id: "D2",
+          moduleCode: "MODULE D — BIOASSAY",
+          title: "D2. Bioassay of Insulin, Oxytocin, Vasopressin, ACTH",
+          hook: "Four classic hormone bioassays measure exact physiological endpoints — blood glucose fall, uterine contraction, arterial BP rise, and adrenal corticosteroid output.",
+          notes: [
+            "Insulin (Rabbit / experimental animal): compares hypoglycaemic fall in blood glucose between standard and test insulin under standardized diet, route, and sampling intervals.",
+            "Oxytocin (Isolated rat uterus): suspended in aerated physiological solution at controlled temperature; compares uterine contraction amplitude; wash and recover between doses.",
+            "Vasopressin / ADH (Rat): intravenous injection in anaesthetized rat compares pressor rise in arterial blood pressure due to vasoconstriction.",
+            "ACTH (Rat / experimental animal): measures stimulation of adrenal cortex and increase in adrenal corticosteroid production/activity.",
+            "Oxytocin sensitivity depends on species, oestrous state of uterus, temperature, ionic composition, dose, and contact time."
+          ],
+          table: {
+            headers: ["Hormone", "Principle", "Biological Preparation", "Procedure Steps", "Response Measured", "Application"],
+            rows: [
+              ["Insulin", "Lowers blood glucose; compare hypoglycaemic effect vs standard insulin", "Experimental animals (traditionally rabbits)", "Prepare animals under controlled conditions -> baseline blood glucose -> give standard insulin -> measure glucose at intervals -> give test insulin to comparable animals -> measure reduction & compare", "Fall in blood glucose concentration", "Standardization & potency testing of insulin preparations"],
+              ["Oxytocin", "Contracts uterine smooth muscle; compare contractile response vs standard", "Isolated uterus (commonly rat uterus)", "Isolate & suspend uterus in aerated physiological solution at suitable temp -> add standard oxytocin & record contraction -> wash & recover -> add test oxytocin -> compare & calculate potency", "Increase in amplitude of uterine contraction", "Standardization & potency determination of oxytocin preparations"],
+              ["Vasopressin", "Strong vasoconstrictor; compare arterial BP rise vs standard", "Experimental animal (classically anaesthetized rat, IV route)", "Prepare/anaesthetize animal & record baseline BP -> inject standard vasopressin -> record BP rise -> allow recovery -> inject test preparation -> measure BP rise & compare", "Increase in arterial blood pressure (pressor response)", "Determining potency of vasopressin preparations"],
+              ["ACTH", "Stimulates adrenal cortex to secrete corticosteroids; compare adrenal response vs standard", "Experimental animals (historically rats)", "Select & prepare animals -> administer standard ACTH -> measure adrenal corticosteroid production/endpoint -> give test ACTH under comparable conditions -> measure & compare", "Increase in adrenal corticosteroid production / activity", "Standardization of ACTH preparations"]
+            ]
+          },
+          uses: [
+            "Quality control, standardization, and potency determination of Insulin, Oxytocin, Vasopressin, and ACTH preparations."
+          ],
+          adme: null,
+          adverse: [
+            "Insulin precautions: avoid excessive hypoglycaemia; standardize nutritional status, dose, route, and measurement time intervals."
+          ],
+          vivaTrap: "In Oxytocin bioassay, the oestrous state of the rat uterus and ionic composition/temperature of the bath directly alter contraction response; in Insulin bioassay, blood glucose must be measured at identical time intervals without causing excessive hypoglycaemia.",
+          activity: "With a partner, cover the table and recite the exact biological preparation and measured response for Insulin, Oxytocin, Vasopressin, and ACTH.",
+          promptSeed: "bioassay principle, biological preparation, procedure, measured response, and application for insulin, oxytocin, vasopressin, and ACTH"
+        },
+        {
+          id: "D3",
+          moduleCode: "MODULE D — BIOASSAY",
+          title: "D3. Bioassay of d-Tubocurarine, Digitalis, Histamine, 5-HT",
+          hook: "Four classic isolated tissue assays use frog rectus abdominis, frog heart, guinea-pig ileum, and rat fundus to quantify blockade, cardiac arrest, or smooth-muscle contraction.",
+          notes: [
+            "d-Tubocurarine (Frog rectus abdominis muscle): blocks ACh at the neuromuscular junction, reducing stimulated skeletal muscle contraction.",
+            "Digitalis (Frog heart): cardiac glycosides produce characteristic cardiac contraction changes and cardiac arrest at higher concentrations as an assay endpoint.",
+            "Histamine (Isolated guinea-pig ileum): contracts intestinal smooth muscle via histamine receptors; tissue is washed and allowed to recover between doses; antagonists can characterize receptors.",
+            "5-HT / Serotonin (Isolated rat fundus): contracts rat fundus smooth muscle under aerated physiological conditions."
+          ],
+          table: {
+            headers: ["Substance", "Principle", "Biological Preparation", "Procedure Steps", "Response Measured", "Application"],
+            rows: [
+              ["d-Tubocurarine", "Neuromuscular blocker; blocks ACh at NMJ and reduces skeletal muscle contraction", "Isolated frog rectus abdominis muscle", "Isolate & mount muscle in physiological solution -> stimulate contraction -> add standard d-tubocurarine & record reduction -> wash & recover -> add test -> compare reduction", "Inhibition / reduction of skeletal muscle contraction", "Bioassay & standardization of neuromuscular blocking activity"],
+              ["Digitalis", "Cardiac glycoside producing characteristic cardiac effect and cardiac arrest at higher concentrations", "Frog heart (isolated or suitably prepared)", "Isolate/prepare frog heart in physiological conditions -> give standard digitalis -> observe contractions & dose for defined endpoint -> repeat with test -> compare", "Characteristic change in cardiac contraction (cardiac arrest endpoint in classical assays)", "Standardization of digitalis preparations; determination of cardiac glycoside activity"],
+              ["Histamine", "Contracts intestinal smooth muscle via histamine receptors", "Isolated guinea-pig ileum", "Isolate ileum segment -> suspend in aerated, temperature-controlled solution -> add standard histamine & record contraction -> wash & recover -> add test -> compare", "Contraction of intestinal smooth muscle", "Determination & standardization of histamine activity (antagonists can characterize response)"],
+              ["5-HT (Serotonin)", "Contracts smooth muscle; compare contractile effect vs standard 5-HT", "Isolated rat fundus", "Isolate rat fundus -> suspend in physiological solution -> add standard 5-HT & record contraction -> wash -> add test 5-HT under identical conditions -> compare", "Contraction of rat fundus smooth muscle", "Bioassay & standardization of 5-HT; study of serotonin receptors and antagonists"]
+            ]
+          },
+          uses: [
+            "Standardization of neuromuscular blockers, cardiac glycosides, histamine, and 5-HT, plus receptor/antagonist characterization."
+          ],
+          adme: null,
+          adverse: [
+            "Ensure complete tissue washing and recovery between standard and test additions so receptor desensitization or residual drug does not skew responses."
+          ],
+          vivaTrap: "Do NOT mix up the two smooth-muscle preparations: Histamine uses Guinea-pig ileum, whereas 5-HT uses Rat fundus! And d-Tubocurarine measures INHIBITION (reduction) of frog rectus abdominis contraction.",
+          activity: "In pairs, quiz each other on why d-Tubocurarine requires pre-stimulating the frog rectus abdominis muscle before adding the drug, unlike Histamine on guinea-pig ileum.",
+          promptSeed: "bioassay of d-tubocurarine (frog rectus abdominis), digitalis (frog heart), histamine (guinea-pig ileum), and 5-HT (rat fundus)"
+        },
+        {
+          id: "D4",
+          moduleCode: "MODULE D — BIOASSAY",
+          title: "D4. Potency Calculation + Revision",
+          hook: "Bracket the test response between a low and high standard dose, interpolate Dx, divide by the test dose, and multiply by standard potency.",
+          notes: [
+            "Simple matching assay formula: Potency of test = (Dose of standard producing response / Dose of test producing same response) × Potency of standard. (Example from notes: 0.2 mL of 100 units/mL standard = 20 units matched by 0.25 mL test -> 20 / 0.25 = 80 units/mL.)",
+            "Bracketing method requires: Standard low response (RL) < Test response (Rx) < Standard high response (RH).",
+            "Linear interpolation formula: Dx = DL + [(Rx − RL) / (RH − RL)] × (DH − DL).",
+            "Potency ratio = Dx / Test dose; Test potency = Potency ratio × Standard potency.",
+            "Worked Vasopressin Bracketing Example: Standard = 100 units/mL; Standard Low DL = 0.10 mL (RL = 15 mmHg); Test = 0.10 mL (Rx = 20 mmHg); Standard High DH = 0.20 mL (RH = 25 mmHg).",
+            "Step-by-step solution: Dx = 0.10 + [(20 − 15) / (25 − 15)] × (0.20 − 0.10) = 0.10 + (5/10) × 0.10 = 0.15 mL -> Potency Ratio = 0.15 / 0.10 = 1.5 -> Test Potency = 1.5 × 100 = 150 units/mL.",
+            "Memory aid: Insulin -> glucose ↓ | Oxytocin -> uterus contracts | Vasopressin -> BP ↑ | ACTH -> corticosteroids ↑ | d-Tubocurarine -> muscle contraction ↓ | Digitalis -> heart | Histamine -> guinea-pig ileum contracts | 5-HT -> rat fundus contracts."
+          ],
+          table: {
+            headers: ["Substance", "Classical Biological Preparation", "Main Response Measured", "One-Line Memory Aid"],
+            rows: [
+              ["Insulin", "Rabbit / experimental animal", "Fall in blood glucose", "Insulin -> glucose ↓"],
+              ["Oxytocin", "Isolated rat uterus", "Uterine contraction", "Oxytocin -> uterus contracts"],
+              ["Vasopressin", "Rat / experimental animal", "Rise in blood pressure", "Vasopressin -> BP ↑"],
+              ["ACTH", "Rat / experimental animal", "Adrenal corticosteroid response", "ACTH -> corticosteroids ↑"],
+              ["d-Tubocurarine", "Frog rectus abdominis", "Inhibition of muscle contraction", "d-Tubocurarine -> muscle contraction ↓"],
+              ["Digitalis", "Frog heart", "Cardiac effect / cardiac arrest", "Digitalis -> heart"],
+              ["Histamine", "Guinea-pig ileum", "Intestinal contraction", "Histamine -> guinea-pig ileum contracts"],
+              ["5-HT", "Rat fundus", "Smooth-muscle contraction", "5-HT -> rat fundus contracts"]
+            ]
+          },
+          uses: [
+            "Try your own bracketing numbers live in Interactive Simulator -> Bioassay Potency Calculator!"
+          ],
+          adme: null,
+          adverse: [
+            "Bracketing calculation is invalid if Test response does not lie strictly between Low Standard response and High Standard response."
+          ],
+          vivaTrap: "In Potency Ratio = Dx / Test Dose, always put the standard-equivalent dose (Dx) in the NUMERATOR and the actual test dose in the DENOMINATOR — flipping them gives 66.7 instead of 150 units/mL!",
+          activity: "With a partner, calculate the potency by hand if 0.10 mL of Test Vasopressin gave 22.5 mmHg instead of 20 mmHg using the same Low (0.10 mL = 15 mmHg) and High (0.20 mL = 25 mmHg) standards, then check your answer in the Bioassay Potency Calculator.",
+          promptSeed: "vasopressin bracketing bioassay potency calculation formula (Dx interpolation, potency ratio) and the 8-substance bioassay quick revision table"
+        }
+      ];
+
+      // ---------- State ----------
+      let topics = BUILTIN_TOPICS.slice();
+      let isCustomExcel = false;
+      let activeTopicIndex = 0;
+
+      // ---------- Top Tab Navigation ----------
+      const navTabs = document.querySelectorAll(".nav-tab");
+      const tabPanels = document.querySelectorAll(".tab-panel");
+      const jumpButtons = document.querySelectorAll("[data-jump-tab]");
+      const moduleStartButtons = document.querySelectorAll("[data-module-start]");
+
+      function switchTab(tabName) {
+        navTabs.forEach((btn) => {
+          const isMatch = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+        });
+        tabPanels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === "tab-" + tabName);
+        });
+      }
+
+      navTabs.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      jumpButtons.forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.jumpTab));
+      });
+
+      moduleStartButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.moduleStart;
+          const idx = topics.findIndex((t) => t.id === targetId);
+          if (idx !== -1) {
+            activeTopicIndex = idx;
+            renderCompanion();
+          }
+          switchTab("companion");
+        });
+      });
+
+      // ---------- Clipboard Helper ----------
+      function copyTextToClipboard(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise((resolve, reject) => {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error("Copy command failed"));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      function flashCopied(el) {
+        el.classList.add("visible");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => {
+          el.classList.remove("visible");
+        }, 2000);
+      }
+
+      // ---------- HTML Escaping ----------
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ---------- Lecture Companion Rendering ----------
+      const topicCountEl = document.getElementById("topic-count");
+      const sidebarGroupsEl = document.getElementById("topic-sidebar-groups");
+      const topicCardContainer = document.getElementById("topic-card-container");
+
+      function renderCompanion() {
+        if (!topics || topics.length === 0) {
+          topicCountEl.textContent = "0";
+          sidebarGroupsEl.innerHTML = "";
+          topicCardContainer.innerHTML = "<p class='muted'>No topics loaded.</p>";
+          return;
+        }
+
+        if (activeTopicIndex >= topics.length) activeTopicIndex = 0;
+        topicCountEl.textContent = String(topics.length);
+
+        // Group sidebar buttons by moduleCode
+        const groups = [];
+        const groupMap = new Map();
+        topics.forEach((topic, idx) => {
+          const mod = topic.moduleCode || "Loaded Topics";
+          if (!groupMap.has(mod)) {
+            const grp = { name: mod, items: [] };
+            groupMap.set(mod, grp);
+            groups.push(grp);
+          }
+          groupMap.get(mod).items.push({ topic, idx });
+        });
+
+        sidebarGroupsEl.innerHTML = "";
+        groups.forEach((grp) => {
+          const groupDiv = document.createElement("div");
+          groupDiv.className = "module-group";
+
+          const titleDiv = document.createElement("div");
+          titleDiv.className = "module-group-title";
+          titleDiv.textContent = grp.name;
+          groupDiv.appendChild(titleDiv);
+
+          const listDiv = document.createElement("div");
+          listDiv.className = "topic-list";
+
+          grp.items.forEach(({ topic, idx }) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "topic-btn" + (idx === activeTopicIndex ? " active" : "");
+            btn.textContent = topic.title;
+            btn.addEventListener("click", () => {
+              activeTopicIndex = idx;
+              renderCompanion();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+            listDiv.appendChild(btn);
+          });
+
+          groupDiv.appendChild(listDiv);
+          sidebarGroupsEl.appendChild(groupDiv);
+        });
+
+        // Render active topic card in exact 8-block order
+        const t = topics[activeTopicIndex];
+        const promptText = t.promptText || (
+          "Quiz me on " +
+          (t.promptSeed || t.title) +
+          ". Explain any tricky concepts in simple terms with one example, then ask me 3 viva-style questions one at a time and tell me if my answers are right."
+        );
+
+        let html = "";
+        html += '<div class="topic-header">';
+        html += '  <div class="topic-kicker">' + esc(t.moduleCode || "Lesson Topic") + " &bull; Topic " + (activeTopicIndex + 1) + " of " + topics.length + "</div>";
+        html += '  <h2 class="topic-title-display">' + esc(t.title) + "</h2>";
+        html += "</div>";
+
+        // 1. One-line Hook
+        if (t.hook) {
+          html += '<div class="topic-block">';
+          html += '  <p class="block-label">1. One-Line Hook</p>';
+          html += '  <div class="hook-box">' + esc(t.hook) + "</div>";
+          html += "</div>";
+        }
+
+        // 2. Teaching Notes
+        html += '<div class="topic-block">';
+        html += '  <p class="block-label">2. Teaching Notes</p>';
+        html += '  <ul class="notes-list">';
+        if (t.notes && t.notes.length > 0) {
+          t.notes.forEach((n) => {
+            html += "<li>" + esc(n) + "</li>";
+          });
+        } else {
+          html += "<li>No teaching notes provided.</li>";
+        }
+        html += "  </ul>";
+        html += "</div>";
+
+        // 3. Mechanism / Key Table
+        if (t.table && t.table.headers && t.table.rows) {
+          html += '<div class="topic-block">';
+          html += '  <p class="block-label">3. Mechanism / Key Table</p>';
+          html += '  <div class="data-table-wrap"><table class="data-table"><thead><tr>';
+          t.table.headers.forEach((h) => {
+            html += "<th>" + esc(h) + "</th>";
+          });
+          html += "</tr></thead><tbody>";
+          t.table.rows.forEach((row) => {
+            html += "<tr>";
+            row.forEach((cell) => {
+              html += "<td>" + esc(cell) + "</td>";
+            });
+            html += "</tr>";
+          });
+          html += "</tbody></table></div>";
+          html += "</div>";
+        }
+
+        // 4. Clinical Uses / Applications
+        if (t.uses && t.uses.length > 0) {
+          html += '<div class="topic-block">';
+          html += '  <p class="block-label">4. Clinical Uses / Applications</p>';
+          html += '  <div class="uses-box"><ul>';
+          t.uses.forEach((u) => {
+            html += "<li>" + esc(u) + "</li>";
+          });
+          html += "  </ul></div>";
+          html += "</div>";
+        }
+
+        // 5. ADME (only if file gives it)
+        if (t.adme && t.adme.length > 0) {
+          html += '<div class="topic-block">';
+          html += '  <p class="block-label">5. ADME</p>';
+          html += '  <div class="adme-box"><ul>';
+          t.adme.forEach((a) => {
+            html += "<li>" + esc(a) + "</li>";
+          });
+          html += "  </ul></div>";
+          html += "</div>";
+        }
+
+        // 6. Adverse Effects + Exam Trap
+        if ((t.adverse && t.adverse.length > 0) || t.vivaTrap) {
+          html += '<div class="topic-block">';
+          html += '  <p class="block-label">6. Adverse Effects + Exam Trap</p>';
+          html += '  <div class="adverse-card">';
+          if (t.adverse && t.adverse.length > 0) {
+            html += "<ul>";
+            t.adverse.forEach((ae) => {
+              html += "<li>" + esc(ae) + "</li>";
+            });
+            html += "</ul>";
+          }
+          if (t.vivaTrap) {
+            html += '<div class="viva-trap"><strong>Viva Trap:</strong> ' + esc(t.vivaTrap) + "</div>";
+          }
+          html += "  </div>";
+          html += "</div>";
+        }
+
+        // 7. Classroom Activity
+        html += '<div class="topic-block">';
+        html += '  <p class="block-label">7. Classroom Activity (2–3 min in pairs)</p>';
+        html += '  <div class="activity-card"><p class="activity-text">' + esc(t.activity || "Discuss this topic with a partner.") + "</p></div>";
+        html += "</div>";
+
+        // 8. Copyable AI Study Prompt
+        html += '<div class="topic-block">';
+        html += '  <p class="block-label">8. Copyable AI Study Prompt</p>';
+        html += '  <div class="prompt-preview">' + esc(promptText) + "</div>";
+        html += '  <div class="copy-row">';
+        html += '    <button type="button" id="copy-topic-prompt-btn" class="btn btn-primary">Copy Student Prompt</button>';
+        html += '    <span id="topic-prompt-copied" class="copied-feedback" aria-live="polite">Copied!</span>';
+        html += "  </div>";
+        html += "</div>";
+
+        // Previous / Next Topic navigation
+        html += '<div class="topic-pager">';
+        html += '  <button type="button" class="btn btn-secondary" id="prev-topic-btn"' + (activeTopicIndex === 0 ? " disabled style='opacity:0.5;cursor:not-allowed;'" : "") + ">&larr; Previous Topic</button>";
+        html += '  <button type="button" class="btn btn-secondary" id="next-topic-btn"' + (activeTopicIndex === topics.length - 1 ? " disabled style='opacity:0.5;cursor:not-allowed;'" : "") + ">Next Topic &rarr;</button>";
+        html += "</div>";
+
+        topicCardContainer.innerHTML = html;
+
+        document.getElementById("copy-topic-prompt-btn").addEventListener("click", () => {
+          const fb = document.getElementById("topic-prompt-copied");
+          copyTextToClipboard(promptText).then(() => flashCopied(fb));
+        });
+
+        const prevBtn = document.getElementById("prev-topic-btn");
+        const nextBtn = document.getElementById("next-topic-btn");
+        if (prevBtn && activeTopicIndex > 0) {
+          prevBtn.addEventListener("click", () => {
+            activeTopicIndex--;
+            renderCompanion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+        if (nextBtn && activeTopicIndex < topics.length - 1) {
+          nextBtn.addEventListener("click", () => {
+            activeTopicIndex++;
+            renderCompanion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        }
+      }
+
+      // ---------- Optional Excel Override (SheetJS) ----------
+      const fileInput = document.getElementById("excel-file-input");
+      const loadFileBtn = document.getElementById("load-file-btn");
+      const restoreBtn = document.getElementById("restore-builtin-btn");
+      const loadStatus = document.getElementById("load-status");
+
+      loadFileBtn.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      function setLoadStatus(message, type) {
+        loadStatus.textContent = message;
+        loadStatus.classList.remove("success", "error");
+        if (type) loadStatus.classList.add(type);
+      }
+
+      restoreBtn.addEventListener("click", () => {
+        topics = BUILTIN_TOPICS.slice();
+        isCustomExcel = false;
+        activeTopicIndex = 0;
+        fileInput.value = "";
+        restoreBtn.style.display = "none";
+        renderCompanion();
+        setLoadStatus(
+          "Pre-loaded 17 built-in topics across 4 modules (Autacoids, NSAIDs, Antigout Drugs, Bioassay). Ready to teach!",
+          "success"
+        );
+      });
+
+      const EXPECTED_HEADERS = {
+        title: "Topic Title",
+        notes: "Teaching Notes (one point per line)",
+        activity: "Student Activity",
+        promptSeed: "AI Prompt Seed (one short sentence)"
+      };
+
+      fileInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+
+        if (typeof XLSX === "undefined") {
+          setLoadStatus(
+            "Unable to read Excel files because the SheetJS library failed to load (offline or blocked CDN). Built-in 17 topics remain active.",
+            "error"
+          );
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: "array" });
+
+            const sheetName = workbook.SheetNames.find(
+              (name) => name.trim() === "Lesson Content"
+            );
+            if (!sheetName) {
+              setLoadStatus(
+                'Could not find a sheet named "Lesson Content" in "' + file.name + '". Built-in topics remain active.',
+                "error"
+              );
+              return;
+            }
+
+            const sheet = workbook.Sheets[sheetName];
+            const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: "" });
+            if (!rows || rows.length === 0) {
+              setLoadStatus('The "Lesson Content" sheet is empty. Built-in topics remain active.', "error");
+              return;
+            }
+
+            const headerRow = rows[0].map((cell) => String(cell || "").trim());
+            const colIndex = {
+              title: headerRow.indexOf(EXPECTED_HEADERS.title),
+              notes: headerRow.indexOf(EXPECTED_HEADERS.notes),
+              activity: headerRow.indexOf(EXPECTED_HEADERS.activity),
+              promptSeed: headerRow.indexOf(EXPECTED_HEADERS.promptSeed)
+            };
+
+            const missingCols = Object.keys(colIndex)
+              .filter((key) => colIndex[key] === -1)
+              .map((key) => '"' + EXPECTED_HEADERS[key] + '"');
+
+            if (missingCols.length > 0) {
+              setLoadStatus(
+                'Missing column header(s): ' + missingCols.join(", ") + ". Built-in topics remain active.",
+                "error"
+              );
+              return;
+            }
+
+            const parsedTopics = [];
+            for (let i = 1; i < rows.length; i++) {
+              const row = rows[i];
+              if (!row) continue;
+              const title = String(row[colIndex.title] ?? "").trim();
+              const notesRaw = String(row[colIndex.notes] ?? "").trim();
+              const activity = String(row[colIndex.activity] ?? "").trim();
+              const promptSeed = String(row[colIndex.promptSeed] ?? "").trim();
+
+              if (!title && !notesRaw && !activity && !promptSeed) continue;
+
+              const notes = notesRaw
+                .split(/\r?\n/)
+                .map((line) => line.trim())
+                .filter((line) => line.length > 0);
+
+              parsedTopics.push({
+                id: "X" + (parsedTopics.length + 1),
+                moduleCode: "CUSTOM EXCEL CONTENT",
+                title: title || "Untitled Topic",
+                hook: promptSeed ? "Key concept: " + promptSeed : null,
+                notes,
+                table: null,
+                uses: null,
+                adme: null,
+                adverse: null,
+                vivaTrap: null,
+                activity,
+                promptSeed
+              });
+            }
+
+            if (parsedTopics.length === 0) {
+              setLoadStatus('No topic rows found below row 1 in "Lesson Content".', "error");
+              return;
+            }
+
+            topics = parsedTopics;
+            isCustomExcel = true;
+            activeTopicIndex = 0;
+            restoreBtn.style.display = "inline-flex";
+            renderCompanion();
+            setLoadStatus(
+              'Loaded ' + topics.length + ' topic' + (topics.length === 1 ? "" : "s") + ' from "' + file.name + '" (overriding built-in modules).',
+              "success"
+            );
+          } catch (err) {
+            setLoadStatus('Could not read "' + file.name + '". Please make sure it is a valid .xlsx file.', "error");
+          }
+        };
+
+        reader.onerror = () => {
+          setLoadStatus("Failed to read the selected file.", "error");
+        };
+
+        reader.readAsArrayBuffer(file);
+      });
+
+      // ---------- Deploy Prompt Copy ----------
+      const ghUsernameInput = document.getElementById("gh-username");
+      const ghRepoInput = document.getElementById("gh-repo");
+      const ghFolderInput = document.getElementById("gh-folder");
+      const copyDeployBtn = document.getElementById("copy-deploy-btn");
+      const deployCopiedEl = document.getElementById("deploy-copied");
+
+      copyDeployBtn.addEventListener("click", () => {
+        const username = ghUsernameInput.value.trim() || "{username}";
+        const repo = ghRepoInput.value.trim() || "{repo}";
+        const folder = ghFolderInput.value.trim() || "{folder}";
+
+        const deployPrompt =
+          "Open a terminal in the folder " +
+          folder +
+          ". Run these steps in order, confirming success after each one and showing me the full error message if any step fails: 1) git init (skip if already a git repository) 2) git add . 3) git commit -m \"Initial commit\" 4) git branch -M main 5) git remote add origin https://github.com/" +
+          username +
+          "/" +
+          repo +
+          ".git (skip if origin already exists) 6) git push -u origin main. Then tell me to go to the repository's Settings > Pages on GitHub, set Source to 'Deploy from a branch', Branch to 'main' with folder '/ (root)', and save.";
+
+        copyTextToClipboard(deployPrompt).then(() => flashCopied(deployCopiedEl));
+      });
+
+      // ---------- Simulator Sub-Tab Switching ----------
+      const simTabBtns = document.querySelectorAll(".sim-tab-btn");
+      const simSubpanels = document.querySelectorAll(".sim-subpanel");
+
+      simTabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.simTab;
+          simTabBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          simSubpanels.forEach((panel) => {
+            panel.classList.toggle("active", panel.id === "sim-panel-" + target);
+          });
+        });
+      });
+
+      // ---------- Simulator Tab 1: NSAID Dose-Response / COX Explorer ----------
+      const DRUG_PROFILES = {
+        aspirin: {
+          label: "Aspirin",
+          pg(d) {
+            if (d <= 15) return d * 1.4;
+            if (d <= 75) return 21 + ((d - 15) / 60) * 72;
+            return 93 + ((d - 75) / 25) * 6;
+          },
+          pain(d) {
+            if (d < 20) return d * 0.6;
+            if (d <= 75) return 12 + (1 - Math.pow(1 - (d - 20) / 55, 1.5)) * 78;
+            return 90 + ((d - 75) / 25) * 5;
+          },
+          gastric(d) {
+            if (d <= 20) return 8 + (d / 20) * 14;
+            if (d <= 75) return 22 + ((d - 20) / 55) * 46;
+            return 68 + ((d - 75) / 25) * 28;
+          },
+          cv(d) {
+            // Aspirin low-dose antiplatelet reduces thrombotic risk; very low CV risk
+            if (d <= 35) return Math.max(4, 10 - (d / 35) * 5);
+            return 5 + ((d - 35) / 65) * 12;
+          },
+          takeaway:
+            "Aspirin takeaway: Irreversibly inhibits COX-1 & COX-2 — low doses suppress platelet TXA2 (antiplatelet), higher doses relieve pain and inflammation, and COX-1 blockade drives gastric irritation and bleeding risk."
+        },
+        ibuprofen: {
+          label: "Ibuprofen",
+          pg(d) {
+            if (d <= 20) return d * 0.8;
+            if (d <= 75) return 16 + ((d - 20) / 55) * 76;
+            return 92 + ((d - 75) / 25) * 6;
+          },
+          pain(d) {
+            if (d < 20) return d * 0.7;
+            if (d <= 75) return 14 + (1 - Math.pow(1 - (d - 20) / 55, 1.6)) * 78;
+            return 92 + ((d - 75) / 25) * 5;
+          },
+          gastric(d) {
+            if (d <= 20) return (d / 20) * 15;
+            if (d <= 75) return 15 + ((d - 20) / 55) * 45;
+            return 60 + ((d - 75) / 25) * 32;
+          },
+          cv(d) {
+            if (d <= 50) return (d / 50) * 18;
+            return 18 + Math.pow((d - 50) / 50, 1.2) * 32;
+          },
+          takeaway:
+            "Ibuprofen takeaway: Non-selective reversible COX-1/COX-2 inhibitor (propionic acid derivative) giving reliable pain, fever, and inflammation relief, while higher doses increase gastric irritation and renal/CV caution."
+        },
+        celecoxib: {
+          label: "Celecoxib",
+          pg(d) {
+            if (d <= 20) return d * 0.75;
+            if (d <= 75) return 15 + ((d - 20) / 55) * 76;
+            return 91 + ((d - 75) / 25) * 6;
+          },
+          pain(d) {
+            if (d < 20) return d * 0.65;
+            if (d <= 75) return 13 + (1 - Math.pow(1 - (d - 20) / 55, 1.6)) * 77;
+            return 90 + ((d - 75) / 25) * 5;
+          },
+          gastric(d) {
+            // Spares COX-1 gastric protection -> markedly lower gastric risk
+            if (d <= 75) return (d / 75) * 20;
+            return 20 + ((d - 75) / 25) * 18;
+          },
+          cv(d) {
+            // Selective COX-2 inhibition increases MI/thrombotic CV risk at high/prolonged doses
+            if (d <= 35) return 12 + (d / 35) * 14;
+            return 26 + Math.pow((d - 35) / 65, 1.25) * 64;
+          },
+          takeaway:
+            "Celecoxib takeaway: Selective COX-2 inhibition spares COX-1 gastric protection and platelet aggregation (lower GI ulcer risk), but increases cardiovascular thrombotic risk at higher or prolonged doses."
+        }
+      };
+
+      let activeDrugKey = "aspirin";
+      const drugPillBtns = document.querySelectorAll(".drug-pill-btn");
+      const coxSlider = document.getElementById("cox-dose-slider");
+      const coxDoseValEl = document.getElementById("cox-dose-value");
+      const coxMarker = document.getElementById("cox-gauge-marker");
+      const coxStatusEl = document.getElementById("cox-status");
+      const coxPgBar = document.getElementById("cox-pg-bar");
+      const coxPainBar = document.getElementById("cox-pain-bar");
+      const coxGastricBar = document.getElementById("cox-gastric-bar");
+      const coxCvBar = document.getElementById("cox-cv-bar");
+      const coxPgPct = document.getElementById("cox-pg-pct");
+      const coxPainPct = document.getElementById("cox-pain-pct");
+      const coxGastricPct = document.getElementById("cox-gastric-pct");
+      const coxCvPct = document.getElementById("cox-cv-pct");
+      const coxTakeawayEl = document.getElementById("cox-takeaway");
+
+      function updateCoxExplorer() {
+        const d = Number(coxSlider.value);
+        const prof = DRUG_PROFILES[activeDrugKey];
+        coxMarker.style.left = d + "%";
+
+        let zoneText = "";
+        coxStatusEl.classList.remove("zone-low", "zone-good", "zone-high");
+        if (d < 20) {
+          coxStatusEl.classList.add("zone-low");
+          zoneText = "Low / Sub-therapeutic";
+          if (activeDrugKey === "aspirin") {
+            coxStatusEl.textContent = "Low Dose — minimal pain/inflammation relief, though even low-dose Aspirin begins irreversible platelet COX-1 inhibition.";
+          } else {
+            coxStatusEl.textContent = "Too low — insufficient prostaglandin inhibition for meaningful pain or inflammation relief.";
+          }
+        } else if (d <= 75) {
+          coxStatusEl.classList.add("zone-good");
+          zoneText = "Therapeutic Window";
+          coxStatusEl.textContent = "Therapeutic Window — strong prostaglandin inhibition and pain relief with manageable side-effect profile for " + prof.label + ".";
+        } else {
+          coxStatusEl.classList.add("zone-high");
+          zoneText = "Excess / Toxicity Risk";
+          coxStatusEl.textContent = "Excess Dose Zone — ceiling on pain relief reached while gastric, renal, and/or cardiovascular toxicity rises sharply.";
+        }
+
+        coxDoseValEl.textContent = d + "% (" + zoneText + ")";
+
+        const pg = Math.round(prof.pg(d));
+        const pain = Math.round(prof.pain(d));
+        const gastric = Math.round(prof.gastric(d));
+        const cv = Math.round(prof.cv(d));
+
+        coxPgBar.style.width = pg + "%";
+        coxPainBar.style.width = pain + "%";
+        coxGastricBar.style.width = gastric + "%";
+        coxCvBar.style.width = cv + "%";
+
+        coxPgPct.textContent = pg + "%";
+        coxPainPct.textContent = pain + "%";
+        coxGastricPct.textContent = gastric + "%";
+        coxCvPct.textContent = cv + "%";
+
+        coxTakeawayEl.textContent = prof.takeaway;
+      }
+
+      drugPillBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDrugKey = btn.dataset.drug;
+          drugPillBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          updateCoxExplorer();
+        });
+      });
+
+      coxSlider.addEventListener("input", updateCoxExplorer);
+
+      // ---------- Simulator Tab 2: Bioassay Potency Calculator ----------
+      const bioStdPotency = document.getElementById("bio-std-potency");
+      const bioDL = document.getElementById("bio-dl");
+      const bioRL = document.getElementById("bio-rl");
+      const bioDT = document.getElementById("bio-dt");
+      const bioRX = document.getElementById("bio-rx");
+      const bioDH = document.getElementById("bio-dh");
+      const bioRH = document.getElementById("bio-rh");
+      const bioValidation = document.getElementById("bio-validation");
+      const bioDxOut = document.getElementById("bio-dx-out");
+      const bioRatioOut = document.getElementById("bio-ratio-out");
+      const bioPotencyOut = document.getElementById("bio-potency-out");
+      const bioWorkedSteps = document.getElementById("bio-worked-steps");
+
+      const pinTest = document.getElementById("pin-test");
+      const pinLowTop = document.getElementById("pin-low-top");
+      const pinLowBot = document.getElementById("pin-low-bot");
+      const pinTestTop = document.getElementById("pin-test-top");
+      const pinTestBot = document.getElementById("pin-test-bot");
+      const pinHighTop = document.getElementById("pin-high-top");
+      const pinHighBot = document.getElementById("pin-high-bot");
+      const resetBioBtn = document.getElementById("reset-bioassay-btn");
+
+      function updateBioassayCalculator() {
+        const stdPot = parseFloat(bioStdPotency.value);
+        const dl = parseFloat(bioDL.value);
+        const rl = parseFloat(bioRL.value);
+        const dt = parseFloat(bioDT.value);
+        const rx = parseFloat(bioRX.value);
+        const dh = parseFloat(bioDH.value);
+        const rh = parseFloat(bioRH.value);
+
+        pinLowTop.textContent = "Low Std: " + (isNaN(rl) ? "?" : rl) + " mmHg";
+        pinLowBot.innerHTML = "D<sub>L</sub> = " + (isNaN(dl) ? "?" : dl) + " mL";
+        pinHighTop.textContent = "High Std: " + (isNaN(rh) ? "?" : rh) + " mmHg";
+        pinHighBot.innerHTML = "D<sub>H</sub> = " + (isNaN(dh) ? "?" : dh) + " mL";
+        pinTestTop.textContent = "Test: " + (isNaN(rx) ? "?" : rx) + " mmHg";
+
+        bioValidation.classList.remove("success", "error");
+
+        if ([stdPot, dl, rl, dt, rx, dh, rh].some((v) => isNaN(v)) || dt <= 0 || stdPot <= 0) {
+          bioValidation.classList.add("error");
+          bioValidation.textContent = "Please enter valid positive values for all doses and Standard Potency.";
+          bioDxOut.textContent = "—";
+          bioRatioOut.textContent = "—";
+          bioPotencyOut.textContent = "—";
+          bioWorkedSteps.textContent = "";
+          return;
+        }
+
+        if (rh <= rl || dh <= dl) {
+          bioValidation.classList.add("error");
+          bioValidation.textContent = "Standard High Dose and Response must be strictly greater than Standard Low Dose and Response.";
+          bioDxOut.textContent = "—";
+          bioRatioOut.textContent = "—";
+          bioPotencyOut.textContent = "—";
+          bioWorkedSteps.textContent = "";
+          return;
+        }
+
+        const dx = dl + ((rx - rl) / (rh - rl)) * (dh - dl);
+        const ratio = dx / dt;
+        const testPotency = ratio * stdPot;
+
+        const isBracketed = rx > rl && rx < rh;
+        if (isBracketed) {
+          bioValidation.classList.add("success");
+          bioValidation.textContent = "Valid Bracketing: Low Standard (" + rl + " mmHg) < Test (" + rx + " mmHg) < High Standard (" + rh + " mmHg).";
+        } else {
+          bioValidation.classList.add("error");
+          bioValidation.textContent = "Warning: Test response (" + rx + " mmHg) is outside [" + rl + ", " + rh + "] mmHg — adjust standard doses so Test falls strictly between Low and High.";
+        }
+
+        const posPct = Math.max(5, Math.min(95, ((rx - rl) / (rh - rl)) * 100));
+        pinTest.style.left = posPct + "%";
+        pinTestBot.innerHTML = "D<sub>x</sub> = " + dx.toFixed(2) + " mL";
+
+        bioDxOut.textContent = dx.toFixed(2) + " mL";
+        bioRatioOut.textContent = ratio.toFixed(2);
+        bioPotencyOut.textContent = Number(testPotency.toFixed(2)) + " units/mL";
+
+        bioWorkedSteps.innerHTML =
+          "D<sub>x</sub> = " + dl + " + [(" + rx + " &minus; " + rl + ") / (" + rh + " &minus; " + rl + ")] &times; (" + dh + " &minus; " + dl + ") = <strong>" + dx.toFixed(2) + " mL</strong><br>" +
+          "Potency Ratio = " + dx.toFixed(2) + " / " + dt + " = <strong>" + ratio.toFixed(2) + "</strong> &rarr; " +
+          "Test Potency = " + ratio.toFixed(2) + " &times; " + stdPot + " = <strong>" + Number(testPotency.toFixed(2)) + " units/mL</strong>";
+      }
+
+      [bioStdPotency, bioDL, bioRL, bioDT, bioRX, bioDH, bioRH].forEach((inp) => {
+        inp.addEventListener("input", updateBioassayCalculator);
+      });
+
+      resetBioBtn.addEventListener("click", () => {
+        bioStdPotency.value = "100";
+        bioDL.value = "0.10";
+        bioRL.value = "15";
+        bioDT.value = "0.10";
+        bioRX.value = "20";
+        bioDH.value = "0.20";
+        bioRH.value = "25";
+        updateBioassayCalculator();
+      });
+
+      // ---------- Initial Render ----------
+      renderCompanion();
+      updateCoxExplorer();
+      updateBioassayCalculator();
+    })();
+  </script>
+</body>
+</html>
